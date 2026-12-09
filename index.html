@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فريش مارت برو v5 | توأم مطبخ • أهداف متعددة • Taste DNA</title>
+  <meta name="description" content="متجر فواكه وخضروات ذكي: سلة ذكية، مساعد توصيات، مقارنة منتجات، شفافية المصدر، وصناديق أسبوعية" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Cairo', 'system-ui', 'sans-serif'] },
+          colors: { brand: { 50:'#f0fdf4', 100:'#dcfce7', 500:'#22c55e', 600:'#16a34a', 700:'#15803d' } }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-gray-50 dark:bg-slate-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-gray-100 dark:border-slate-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <a href="index.html" class="flex items-center gap-2 shrink-0">
+          <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg">
+            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+          </div>
+          <div>
+            <span class="font-extrabold text-xl text-gray-900 dark:text-white">فريش</span>
+            <span class="font-extrabold text-xl text-green-600">مارت</span>
+            <span class="text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded font-bold mr-1">PRO</span>
+          </div>
+        </a>
+
+        <div class="hidden md:flex flex-1 max-w-xl mx-6">
+          <div class="relative w-full">
+            <input id="searchInput" type="search" placeholder="ابحث عن منتج، فيتامين، أو وصفة..."
+                   class="w-full bg-gray-100 dark:bg-slate-800 border-0 rounded-2xl py-3 pr-12 pl-4 text-sm focus:ring-2 focus:ring-green-500 focus:bg-white dark:focus:bg-slate-700 transition" />
+            <svg class="w-5 h-5 absolute right-4 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="openFamilySettings()" class="relative w-10 h-10 rounded-xl bg-gray-100 dark:bg-slate-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-slate-700 transition" title="وضع الأسرة">
+            <span class="text-lg">👨‍👩‍👧‍👦</span>
+            <span id="familyBadge" class="absolute -top-1 -left-1 w-5 h-5 bg-blue-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">2</span>
+          </button>
+          <div class="hidden sm:flex items-center gap-1 px-2 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold" title="نقاط خضراء">
+            🌿 <span id="greenPoints">0</span>
+          </div>
+          <button id="darkToggle" class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-slate-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-slate-700 transition" title="الوضع الليلي">
+            <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+          </button>
+
+          <button onclick="toggleAssistant()" class="relative w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 flex items-center justify-center hover:bg-indigo-100 transition" title="المساعد الذكي">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+          </button>
+
+          <button class="relative w-10 h-10 rounded-xl bg-gray-100 dark:bg-slate-800 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-slate-700 transition">
+            <svg class="w-5 h-5 text-gray-600 dark:text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+            <span id="wishlistCount" class="absolute -top-1 -left-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+
+          <button onclick="openCart()" class="relative w-10 h-10 rounded-xl bg-green-600 text-white flex items-center justify-center hover:bg-green-700 transition shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span id="cartCount" class="absolute -top-1 -left-1 w-5 h-5 bg-amber-400 text-gray-900 text-xs font-bold rounded-full flex items-center justify-center hidden">0</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-xl bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="hidden md:flex items-center gap-1 pb-3">
+        <a href="#home" class="px-4 py-2 rounded-xl text-sm font-semibold text-green-700 bg-green-50 dark:bg-green-900/30 dark:text-green-400">الرئيسية</a>
+        <a href="#products" class="px-4 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition">المنتجات</a>
+        <a href="#freshbox" class="px-4 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition">صندوق فريش</a>
+        <a href="#features" class="px-4 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition">لماذا نحن؟</a>
+        <a href="#contact" class="px-4 py-2 rounded-xl text-sm font-medium text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-slate-800 transition">تواصل</a>
+      </nav>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-100 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-1">
+      <a href="#home" class="block px-4 py-2.5 rounded-xl font-semibold text-green-700 bg-green-50">الرئيسية</a>
+      <a href="#products" class="block px-4 py-2.5 rounded-xl text-gray-700 dark:text-gray-200">المنتجات</a>
+      <a href="#freshbox" class="block px-4 py-2.5 rounded-xl text-gray-700 dark:text-gray-200">صندوق فريش</a>
+      <a href="#features" class="block px-4 py-2.5 rounded-xl text-gray-700 dark:text-gray-200">لماذا نحن؟</a>
+      <a href="#contact" class="block px-4 py-2.5 rounded-xl text-gray-700 dark:text-gray-200">تواصل</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative h-[480px] md:h-[560px] overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?auto=format&fit=crop&w=1600&q=80" alt="فواكه طازجة" class="absolute inset-0 w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?auto=format&fit=crop&w=1600&q=80'">
+    <div class="absolute inset-0 hero-overlay"></div>
+    <div class="relative max-w-7xl mx-auto px-4 h-full flex items-center">
+      <div class="max-w-2xl text-white">
+        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium mb-5">
+          <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+          توصيل خلال ساعتين • شفافية المصدر • سلة ذكية
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-4 drop-shadow-lg">
+          تسوق <span class="text-green-300">ذكي</span> للفواكه<br>والخضروات الطازجة
+        </h1>
+        <p class="text-lg text-white/90 mb-8 max-w-lg leading-relaxed">
+          سلة تحسب القيمة الغذائية، مساعد يرشحلك حسب احتياجك، مقارنة منتجات، وصناديق أسبوعية مخصصة.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#products" class="bg-white text-green-700 font-bold px-8 py-4 rounded-2xl shadow-xl hover:bg-green-50 transition">تسوق الآن</a>
+          <button onclick="toggleAssistant()" class="bg-white/10 backdrop-blur border border-white/30 text-white font-bold px-8 py-4 rounded-2xl hover:bg-white/20 transition">اسأل المساعد الذكي</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST + WHAT'S FRESH -->
+  <div class="bg-white dark:bg-slate-800 border-b border-gray-100 dark:border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 py-6 grid lg:grid-cols-5 gap-6">
+      <div class="lg:col-span-2 grid grid-cols-2 gap-3">
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-green-50 dark:bg-green-900/20">
+          <span class="text-2xl">🚚</span>
+          <div><p class="font-bold text-sm">توصيل سريع</p><p class="text-xs text-gray-500">خلال ساعتين</p></div>
+        </div>
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-blue-50 dark:bg-blue-900/20">
+          <span class="text-2xl">📍</span>
+          <div><p class="font-bold text-sm">شفافية المصدر</p><p class="text-xs text-gray-500">مزرعة + مسافة</p></div>
+        </div>
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-amber-50 dark:bg-amber-900/20">
+          <span class="text-2xl">🧠</span>
+          <div><p class="font-bold text-sm">سلة ذكية</p><p class="text-xs text-gray-500">تحسب التغذية</p></div>
+        </div>
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-purple-50 dark:bg-purple-900/20">
+          <span class="text-2xl">🛡️</span>
+          <div><p class="font-bold text-sm">ضمان طزاجة</p><p class="text-xs text-gray-500">استبدال 24س</p></div>
+        </div>
+      </div>
+      <div class="lg:col-span-3">
+        <p class="text-xs font-bold text-gray-500 mb-2">طازج اليوم / محلي</p>
+        <div id="whatsFresh" class="grid sm:grid-cols-2 gap-2"></div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- PROFESSIONAL ENGINES DASHBOARD -->
+  <section class="py-10 bg-gradient-to-b from-indigo-50/80 to-transparent dark:from-slate-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row gap-6 mb-8">
+        <div class="flex-1">
+          <button onclick="runZeroDecision()" class="w-full bg-gradient-to-l from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-2xl shadow-lg flex items-center justify-center gap-3 transition transform hover:-translate-y-0.5">
+            <span class="text-2xl">🎯</span>
+            <div class="text-right">
+              <div class="text-lg">وضع صفر قرار</div>
+              <div class="text-xs font-normal text-indigo-100">يبني سلة كاملة حسب فجواتك وتاريخ الهدر والوضع الصحي</div>
+            </div>
+          </button>
+        </div>
+        <div class="flex flex-wrap gap-2 items-center">
+          <span class="text-xs font-bold text-gray-500 w-full mb-1">وضع صحي:</span>
+          <button data-condition="none" onclick="setCondition('none')" class="px-3 py-1.5 rounded-full border-2 border-gray-200 dark:border-slate-600 text-xs font-bold active">عادي</button>
+          <button data-condition="diabetes" onclick="setCondition('diabetes')" class="px-3 py-1.5 rounded-full border-2 border-gray-200 dark:border-slate-600 text-xs font-bold">سكري</button>
+          <button data-condition="athletes" onclick="setCondition('athletes')" class="px-3 py-1.5 rounded-full border-2 border-gray-200 dark:border-slate-600 text-xs font-bold">رياضيين</button>
+          <button data-condition="kids" onclick="setCondition('kids')" class="px-3 py-1.5 rounded-full border-2 border-gray-200 dark:border-slate-600 text-xs font-bold">أطفال</button>
+          <button data-condition="pregnancy" onclick="setCondition('pregnancy')" class="px-3 py-1.5 rounded-full border-2 border-gray-200 dark:border-slate-600 text-xs font-bold">حوامل</button>
+        </div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div id="nutritionGapPanel"></div>
+        <div id="wastePredictorPanel"></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="py-8 bg-indigo-50/50 dark:bg-slate-800/30">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex flex-wrap gap-3 mb-5">
+        <button onclick="runMultiObjectiveCart()" class="bg-indigo-600 text-white font-bold py-3 px-5 rounded-xl">🎯 سلة محسّنة بالأهداف</button>
+        <button onclick="runZeroDecision()" class="bg-slate-800 text-white font-bold py-3 px-5 rounded-xl">🤖 صفر قرار</button>
+        <button onclick="simulateDeliveryConfirm()" class="bg-white border font-bold py-3 px-5 rounded-xl text-sm">تأكيد توصيل → تحديث المطبخ</button>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div id="kitchenTwinPanel"></div>
+        <div id="objectivesPanel"></div>
+        <div id="tasteDNAPanel"></div>
+        <div id="nutritionGapPanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="py-14 md:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-black mb-2">المنتجات</h2>
+          <p class="text-gray-500">فلاتر ذكية + بحث + مقارنة + شفافية كاملة</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-cat="الكل" class="cat-chip active px-4 py-2 rounded-full border-2 border-gray-200 dark:border-slate-600 text-sm font-bold transition">الكل</button>
+          <button data-cat="فواكه" class="cat-chip px-4 py-2 rounded-full border-2 border-gray-200 dark:border-slate-600 text-sm font-bold transition hover:border-green-500">فواكه</button>
+          <button data-cat="خضروات" class="cat-chip px-4 py-2 rounded-full border-2 border-gray-200 dark:border-slate-600 text-sm font-bold transition hover:border-green-500">خضروات</button>
+          <button data-filter="organic" class="px-4 py-2 rounded-full border-2 border-gray-200 dark:border-slate-600 text-sm font-bold transition hover:border-green-500">🌱 عضوي</button>
+          <button data-filter="local" class="px-4 py-2 rounded-full border-2 border-gray-200 dark:border-slate-600 text-sm font-bold transition hover:border-blue-500">📍 محلي</button>
+          <button data-filter="lowCal" class="px-4 py-2 rounded-full border-2 border-gray-200 dark:border-slate-600 text-sm font-bold transition hover:border-amber-500">قليل السعرات</button>
+          <button data-filter="lowCarbon" class="px-4 py-2 rounded-full border-2 border-gray-200 dark:border-slate-600 text-sm font-bold transition hover:border-emerald-500">🌍 منخفض الكربون</button>
+        </div>
+      </div>
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- FRESH BOX SUBSCRIPTION -->
+  <section id="freshbox" class="py-16 bg-gradient-to-b from-green-50 to-white dark:from-slate-800 dark:to-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black mb-3">صندوق فريش الأسبوعي</h2>
+        <p class="text-gray-500 max-w-xl mx-auto">اختر حجمك، حدد تفضيلاتك، واستلم طازج كل أسبوع بدون تفكير</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-7 border-2 border-gray-100 dark:border-slate-700 hover:border-green-400 transition cursor-pointer" onclick="selectBox('small')">
+          <p class="text-sm font-bold text-gray-500 mb-1">صغير</p>
+          <p class="text-3xl font-black text-green-600 mb-2">49 <span class="text-base">ر.س</span></p>
+          <p class="text-sm text-gray-500 mb-4">يكفي شخصين • 4-5 أصناف</p>
+          <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+            <li>✓ فواكه موسمية</li>
+            <li>✓ خضار أساسية</li>
+            <li>✓ توصيل مجاني</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-7 border-2 border-green-500 shadow-lg relative scale-105" onclick="selectBox('medium')">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">الأكثر طلباً</span>
+          <p class="text-sm font-bold text-gray-500 mb-1">متوسط</p>
+          <p class="text-3xl font-black text-green-600 mb-2">89 <span class="text-base">ر.س</span></p>
+          <p class="text-sm text-gray-500 mb-4">عائلة صغيرة • 7-8 أصناف</p>
+          <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+            <li>✓ كل مميزات الصغير</li>
+            <li>✓ خيار عضوي</li>
+            <li>✓ تخصيص التفضيلات</li>
+          </ul>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-7 border-2 border-gray-100 dark:border-slate-700 hover:border-green-400 transition cursor-pointer" onclick="selectBox('large')">
+          <p class="text-sm font-bold text-gray-500 mb-1">كبير</p>
+          <p class="text-3xl font-black text-green-600 mb-2">129 <span class="text-base">ر.س</span></p>
+          <p class="text-sm text-gray-500 mb-4">عائلة كبيرة • 10+ أصناف</p>
+          <ul class="text-sm space-y-1 text-gray-600 dark:text-gray-300">
+            <li>✓ كل المميزات</li>
+            <li>✓ أولوية التوصيل</li>
+            <li>✓ خصم إضافي 10%</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-black mb-3">ليش فريش مارت برو مختلف؟</h2>
+        <p class="text-gray-500">مش مجرد واجهة حلوة — أفكار تشتغل فعلاً</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-100 dark:border-slate-700">
+          <div class="text-3xl mb-3">🧠</div>
+          <h3 class="font-bold text-lg mb-2">سلة ذكية</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">تحسب السعرات وفيتامين سي والألياف للطلب كله، وتنبهك لو فيه نقص، وتقترح منتجات مكملة.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-100 dark:border-slate-700">
+          <div class="text-3xl mb-3">💬</div>
+          <h3 class="font-bold text-lg mb-2">مساعد ذكي</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">اكتب "عايز سلطة" أو "غني بفيتامين سي" أو "قليل السعرات" ويرشحلك فوراً.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-100 dark:border-slate-700">
+          <div class="text-3xl mb-3">⚖️</div>
+          <h3 class="font-bold text-lg mb-2">مقارنة منتجات</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">قارن حتى 3 منتجات جنب بعض: السعر، التغذية، الاستدامة، المزرعة.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-100 dark:border-slate-700">
+          <div class="text-3xl mb-3">📍</div>
+          <h3 class="font-bold text-lg mb-2">شفافية المصدر</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">كل منتج يعرض المزرعة، تاريخ الحصاد، المسافة التقريبية، ودرجة الاستدامة.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-100 dark:border-slate-700">
+          <div class="text-3xl mb-3">📦</div>
+          <h3 class="font-bold text-lg mb-2">صناديق أسبوعية</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">اشتراك مرن بثلاث أحجام مع إمكانية تخصيص التفضيلات (عضوي / محلي).</p>
+        </div>
+        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-gray-100 dark:border-slate-700">
+          <div class="text-3xl mb-3">⚡</div>
+          <h3 class="font-bold text-lg mb-2">أداء وسرعة</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">واجهة خفيفة بدون ثقل ووردبريس، تفاعل فوري، ووضع ليلي مدمج.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-16 bg-gray-100 dark:bg-slate-800/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <h2 class="text-3xl font-black mb-4">تواصل معنا</h2>
+          <p class="text-gray-500 mb-8">نسعد بخدمتك. أرسل رسالتك وسنرد في أقرب وقت.</p>
+          <div class="space-y-4">
+            <div class="flex items-center gap-3"><span class="text-xl">📞</span><div><p class="font-bold">الهاتف</p><p class="text-sm text-gray-500" dir="ltr">+966 50 123 4567</p></div></div>
+            <div class="flex items-center gap-3"><span class="text-xl">✉️</span><div><p class="font-bold">البريد</p><p class="text-sm text-gray-500">support@freshmart.sa</p></div></div>
+            <div class="flex items-center gap-3"><span class="text-xl">📍</span><div><p class="font-bold">العنوان</p><p class="text-sm text-gray-500">الرياض، المملكة العربية السعودية</p></div></div>
+          </div>
+        </div>
+        <form class="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-gray-100 dark:border-slate-700 space-y-4" onsubmit="event.preventDefault();showToast('تم إرسال رسالتك بنجاح');this.reset();">
+          <input required type="text" placeholder="الاسم" class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-600 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500">
+          <input required type="email" placeholder="البريد الإلكتروني" class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-600 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500">
+          <textarea required rows="4" placeholder="رسالتك" class="w-full bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-600 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-green-500 resize-none"></textarea>
+          <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl transition">إرسال</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-900 text-gray-300 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row justify-between gap-8 mb-10">
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-9 h-9 bg-green-600 rounded-xl flex items-center justify-center">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+            </div>
+            <span class="font-extrabold text-xl text-white">فريش مارت <span class="text-green-400 text-sm">PRO</span></span>
+          </div>
+          <p class="text-sm text-gray-400 max-w-xs">متجر ذكي للفواكه والخضروات: سلة ذكية، مساعد توصيات، شفافية مصدر، وصناديق أسبوعية.</p>
+        </div>
+        <div class="flex gap-12 text-sm">
+          <div>
+            <p class="font-bold text-white mb-3">روابط</p>
+            <ul class="space-y-2">
+              <li><a href="#products" class="hover:text-green-400">المنتجات</a></li>
+              <li><a href="#freshbox" class="hover:text-green-400">صندوق فريش</a></li>
+              <li><a href="#features" class="hover:text-green-400">المميزات</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="font-bold text-white mb-3">الدعم</p>
+            <ul class="space-y-2">
+              <li><a href="#contact" class="hover:text-green-400">تواصل</a></li>
+              <li><a href="#" class="hover:text-green-400">الأسئلة الشائعة</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 pt-6 text-center text-sm text-gray-500">
+        © 2026 فريش مارت برو — صُمم ليكون توب التوب
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMPARE BAR -->
+  <div id="compareBar" class="fixed bottom-0 inset-x-0 z-40 hidden bg-indigo-600 text-white py-3 px-4 shadow-2xl">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-bold">مقارنة المنتجات</span>
+        <span id="compareCount" class="bg-white text-indigo-700 w-6 h-6 rounded-full flex items-center justify-center text-sm font-bold">0</span>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="openCompare()" class="bg-white text-indigo-700 font-bold px-5 py-2 rounded-xl text-sm hover:bg-indigo-50 transition">عرض المقارنة</button>
+        <button onclick="clearCompare()" class="text-white/80 hover:text-white text-sm px-3">مسح</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div id="cartOverlay" class="fixed inset-0 bg-black/40 z-[60] hidden" onclick="closeCart()"></div>
+  <div id="cartDrawer" class="cart-drawer fixed top-0 bottom-0 w-full max-w-md bg-white dark:bg-slate-900 z-[70] shadow-2xl flex flex-col" style="transform: translateX(100%);">
+    <div class="flex items-center justify-between p-5 border-b border-gray-100 dark:border-slate-800">
+      <h3 class="font-bold text-xl">سلة ذكية</h3>
+      <button onclick="closeCart()" class="w-10 h-10 rounded-xl bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto px-5">
+      <div id="cartEmpty" class="py-16 text-center">
+        <div class="text-5xl mb-3">🛒</div>
+        <p class="text-gray-500 font-medium">السلة فارغة</p>
+        <p class="text-sm text-gray-400 mt-1">أضف منتجات وابدأ التسوق الذكي</p>
+      </div>
+      <div id="cartItems"></div>
+      <div id="cartSmartPanel"></div>
+    </div>
+    <div class="p-5 border-t border-gray-100 dark:border-slate-800 space-y-3">
+      <div class="flex justify-between items-center">
+        <span class="font-bold">الإجمالي</span>
+        <span id="cartTotal" class="font-extrabold text-xl text-green-600">0.00 ر.س</span>
+      </div>
+      <button onclick="goToCheckout()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-4 rounded-2xl shadow-lg transition">إتمام الطلب</button>
+      <button onclick="closeCart()" class="w-full text-gray-500 text-sm py-1">متابعة التسوق</button>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW -->
+  <div id="quickViewModal" class="fixed inset-0 z-[80] hidden">
+    <div class="absolute inset-0 bg-black/50" onclick="closeQuickView()"></div>
+    <div class="absolute inset-4 md:inset-10 lg:inset-16 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-y-auto p-6 md:p-8">
+      <button onclick="closeQuickView()" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center z-10">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- COMPARE MODAL -->
+  <div id="compareModal" class="fixed inset-0 z-[80] hidden">
+    <div class="absolute inset-0 bg-black/50" onclick="closeCompare()"></div>
+    <div class="absolute inset-4 md:inset-10 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-y-auto p-6">
+      <div class="flex justify-between items-center mb-6">
+        <h3 class="text-xl font-bold">مقارنة المنتجات</h3>
+        <button onclick="closeCompare()" class="w-10 h-10 rounded-full bg-gray-100 dark:bg-slate-800 flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="compareContent"></div>
+    </div>
+  </div>
+
+  <!-- SMART ASSISTANT PANEL -->
+  <div id="assistantPanel" class="fixed bottom-24 left-4 w-80 max-w-[calc(100vw-2rem)] bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-gray-100 dark:border-slate-700 z-[90] hidden flex flex-col overflow-hidden" style="height: 420px;">
+    <div class="bg-indigo-600 text-white px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">🤖</span>
+        <span class="font-bold text-sm">مساعد فريش الذكي</span>
+      </div>
+      <button onclick="toggleAssistant()" class="text-white/80 hover:text-white">✕</button>
+    </div>
+    <div id="assistantMessages" class="flex-1 overflow-y-auto p-4 text-sm">
+      <div class="mb-3 text-right">
+        <div class="inline-block max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-md bg-gray-100 dark:bg-slate-700 text-gray-800 dark:text-gray-100">
+          أهلاً 🌿 اسألني عن سلطة، فيتامين سي، عروض، منتجات عضوية أو قليلة السعرات...
+        </div>
+      </div>
+    </div>
+    <div class="p-3 border-t border-gray-100 dark:border-slate-700 flex gap-2">
+      <input id="assistantInput" type="text" placeholder="اكتب سؤالك..." class="flex-1 bg-gray-100 dark:bg-slate-900 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500"
+             onkeydown="if(event.key==='Enter')sendAssistant()">
+      <button onclick="sendAssistant()" class="bg-indigo-600 text-white w-10 h-10 rounded-xl flex items-center justify-center hover:bg-indigo-700 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- FAB Assistant (mobile friendly) -->
+  <button onclick="toggleAssistant()" class="fixed bottom-6 left-6 z-[85] w-14 h-14 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full shadow-xl flex items-center justify-center fab transition hover:scale-105">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+  </button>
+
+  
+  <!-- FAMILY SETTINGS MODAL -->
+  <div id="familyModal" class="fixed inset-0 z-[80] hidden">
+    <div class="absolute inset-0 bg-black/50" onclick="document.getElementById('familyModal').classList.add('hidden')"></div>
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl shadow-2xl p-6">
+      <h3 class="text-xl font-bold mb-4">وضع الأسرة</h3>
+      <p class="text-sm text-gray-500 mb-4">عدد الأفراد يؤثر على حساب احتمالية الهدر وحصة الفرد من العناصر الغذائية.</p>
+      <label class="block text-sm font-bold mb-2">عدد الأفراد</label>
+      <input id="familyMembers" type="number" min="1" max="12" value="2" class="w-full bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-600 rounded-xl px-4 py-3 mb-5 outline-none focus:ring-2 focus:ring-green-500">
+      <div class="flex gap-3">
+        <button onclick="saveFamily()" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-xl">حفظ</button>
+        <button onclick="document.getElementById('familyModal').classList.add('hidden')" class="px-5 py-3 rounded-xl border border-gray-200 dark:border-slate-600">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-[100] space-y-3"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
