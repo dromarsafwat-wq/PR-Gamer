@@ -34,3 +34,9 @@
 - `app.js` — المعاينة، إنشاء صفحات الموقع، وتكوين ملف ZIP محليًا دون مكتبات خارجية.
 
 
+
+<img width="1920" height="924" alt="image" src="https://github.com/user-attachments/assets/c8e79264-8c7a-46f2-aa51-b692526a0f20" />
+
+
+
+<img width="1920" height="924" alt="image" src="https://github.com/user-attachments/assets/9a880f26-af91-406b-a61e-aab2963d041d" />
