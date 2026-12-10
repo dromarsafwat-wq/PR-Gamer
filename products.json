@@ -1,0 +1,637 @@
+[
+  {
+    "id": 1,
+    "name": "مانجو يمني فاخر",
+    "price": 14,
+    "oldPrice": 18,
+    "category": "فواكه",
+    "image": "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.9,
+    "reviews": 128,
+    "stock": 45,
+    "unit": "كجم",
+    "badge": "عرض",
+    "organic": true,
+    "local": false,
+    "farm": "مزارع تهامة",
+    "harvest": "منذ يومين",
+    "distanceKm": 420,
+    "ecoScore": 82,
+    "shelfDays": 5,
+    "ripeness": {
+      "current": 65,
+      "idealIn": 2
+    },
+    "carbonKg": 1.8,
+    "farmerShare": 42,
+    "peakFlavorIn": 3,
+    "peakBoost": 18,
+    "glycemic": 55,
+    "taste": {
+      "sweet": 8,
+      "bitter": 1,
+      "crunch": 3,
+      "acid": 4
+    },
+    "tags": [
+      "حلو",
+      "عصير"
+    ],
+    "suitable": [
+      "kids",
+      "athletes"
+    ],
+    "nutrition": {
+      "calories": 60,
+      "vitaminC": 36,
+      "fiber": 3,
+      "iron": 0.2,
+      "protein": 0.8,
+      "potassium": 168
+    },
+    "story": "يُقطف من أشجار معمرة في تهامة، ويصل خلال 48 ساعة.",
+    "description": "مانجو يمني طازج."
+  },
+  {
+    "id": 2,
+    "name": "توت أسود عضوي",
+    "price": 9,
+    "oldPrice": 11,
+    "category": "فواكه",
+    "image": "https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.7,
+    "reviews": 89,
+    "stock": 12,
+    "unit": "علبة",
+    "badge": "كمية محدودة",
+    "organic": true,
+    "local": false,
+    "farm": "مزارع عضوية - القصيم",
+    "harvest": "اليوم",
+    "distanceKm": 180,
+    "ecoScore": 91,
+    "shelfDays": 3,
+    "ripeness": {
+      "current": 85,
+      "idealIn": 0
+    },
+    "carbonKg": 0.9,
+    "farmerShare": 48,
+    "peakFlavorIn": 0,
+    "peakBoost": 0,
+    "glycemic": 25,
+    "taste": {
+      "sweet": 6,
+      "bitter": 2,
+      "crunch": 2,
+      "acid": 5
+    },
+    "tags": [
+      "مضادات أكسدة"
+    ],
+    "suitable": [
+      "diabetes",
+      "kids",
+      "athletes"
+    ],
+    "nutrition": {
+      "calories": 43,
+      "vitaminC": 35,
+      "fiber": 5,
+      "iron": 0.6,
+      "protein": 1.4,
+      "potassium": 162
+    },
+    "story": "يُزرع بدون مبيدات ويُحصد يدوياً عند اكتمال اللون.",
+    "description": "توت أسود عضوي."
+  },
+  {
+    "id": 3,
+    "name": "برتقال فالنسيا",
+    "price": 7,
+    "oldPrice": null,
+    "category": "فواكه",
+    "image": "https://images.unsplash.com/photo-1547514701-4278210176eb?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.8,
+    "reviews": 215,
+    "stock": 80,
+    "unit": "كجم",
+    "badge": null,
+    "organic": false,
+    "local": true,
+    "farm": "مزارع الأحساء",
+    "harvest": "منذ 3 أيام",
+    "distanceKm": 65,
+    "ecoScore": 78,
+    "shelfDays": 10,
+    "ripeness": {
+      "current": 70,
+      "idealIn": 1
+    },
+    "carbonKg": 0.6,
+    "farmerShare": 55,
+    "peakFlavorIn": 1,
+    "peakBoost": 12,
+    "glycemic": 40,
+    "taste": {
+      "sweet": 7,
+      "bitter": 1,
+      "crunch": 2,
+      "acid": 6
+    },
+    "tags": [
+      "فيتامين سي"
+    ],
+    "suitable": [
+      "kids",
+      "athletes",
+      "pregnancy"
+    ],
+    "nutrition": {
+      "calories": 47,
+      "vitaminC": 92,
+      "fiber": 2.4,
+      "iron": 0.1,
+      "protein": 0.9,
+      "potassium": 181
+    },
+    "story": "من واحات الأحساء، رحلة قصيرة تحافظ على العصارة.",
+    "description": "برتقال فالنسيا عصيري."
+  },
+  {
+    "id": 4,
+    "name": "عنب أخضر بدون بذور",
+    "price": 11,
+    "oldPrice": 14,
+    "category": "فواكه",
+    "image": "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.6,
+    "reviews": 67,
+    "stock": 30,
+    "unit": "كجم",
+    "badge": "عرض",
+    "organic": true,
+    "local": false,
+    "farm": "مزارع الطائف",
+    "harvest": "منذ يوم",
+    "distanceKm": 290,
+    "ecoScore": 85,
+    "shelfDays": 6,
+    "ripeness": {
+      "current": 75,
+      "idealIn": 1
+    },
+    "carbonKg": 1.1,
+    "farmerShare": 40,
+    "peakFlavorIn": 2,
+    "peakBoost": 10,
+    "glycemic": 45,
+    "taste": {
+      "sweet": 7,
+      "bitter": 0,
+      "crunch": 7,
+      "acid": 3
+    },
+    "tags": [
+      "مقرمش"
+    ],
+    "suitable": [
+      "kids"
+    ],
+    "nutrition": {
+      "calories": 69,
+      "vitaminC": 4,
+      "fiber": 0.9,
+      "iron": 0.4,
+      "protein": 0.7,
+      "potassium": 191
+    },
+    "story": "عنب جبلي من الطائف، قوام مقرمش مميز.",
+    "description": "عنب أخضر مقرمش."
+  },
+  {
+    "id": 5,
+    "name": "فراولة طازجة",
+    "price": 12.5,
+    "oldPrice": 15,
+    "category": "فواكه",
+    "image": "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.9,
+    "reviews": 342,
+    "stock": 25,
+    "unit": "علبة",
+    "badge": "الأكثر مبيعاً",
+    "organic": true,
+    "local": true,
+    "farm": "مزارع الخرج",
+    "harvest": "اليوم",
+    "distanceKm": 45,
+    "ecoScore": 94,
+    "shelfDays": 3,
+    "ripeness": {
+      "current": 90,
+      "idealIn": 0
+    },
+    "carbonKg": 0.7,
+    "farmerShare": 52,
+    "peakFlavorIn": 0,
+    "peakBoost": 5,
+    "glycemic": 25,
+    "taste": {
+      "sweet": 8,
+      "bitter": 0,
+      "crunch": 3,
+      "acid": 4
+    },
+    "tags": [
+      "فيتامين سي"
+    ],
+    "suitable": [
+      "kids",
+      "athletes",
+      "pregnancy"
+    ],
+    "nutrition": {
+      "calories": 32,
+      "vitaminC": 98,
+      "fiber": 2,
+      "iron": 0.4,
+      "protein": 0.7,
+      "potassium": 153
+    },
+    "story": "تُقطف فجراً وتصل في نفس اليوم.",
+    "description": "فراولة حمراء طازجة."
+  },
+  {
+    "id": 6,
+    "name": "أفوكادو هاس",
+    "price": 8.5,
+    "oldPrice": null,
+    "category": "خضروات",
+    "image": "https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.7,
+    "reviews": 156,
+    "stock": 40,
+    "unit": "حبة",
+    "badge": null,
+    "organic": true,
+    "local": false,
+    "farm": "مزارع مستوردة",
+    "harvest": "منذ 4 أيام",
+    "distanceKm": 1200,
+    "ecoScore": 71,
+    "shelfDays": 5,
+    "ripeness": {
+      "current": 40,
+      "idealIn": 3
+    },
+    "carbonKg": 2.4,
+    "farmerShare": 35,
+    "peakFlavorIn": 3,
+    "peakBoost": 22,
+    "glycemic": 10,
+    "taste": {
+      "sweet": 2,
+      "bitter": 1,
+      "crunch": 1,
+      "acid": 1
+    },
+    "tags": [
+      "دهون صحية"
+    ],
+    "suitable": [
+      "diabetes",
+      "athletes",
+      "pregnancy"
+    ],
+    "nutrition": {
+      "calories": 160,
+      "vitaminC": 10,
+      "fiber": 7,
+      "iron": 0.6,
+      "protein": 2,
+      "potassium": 485
+    },
+    "story": "يُختار عند درجة نضج تسمح بالوصول مثالي.",
+    "description": "أفوكادو هاس كريمي."
+  },
+  {
+    "id": 7,
+    "name": "طماطم كرزية",
+    "price": 6,
+    "oldPrice": 7.5,
+    "category": "خضروات",
+    "image": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.5,
+    "reviews": 94,
+    "stock": 55,
+    "unit": "علبة",
+    "badge": "عرض",
+    "organic": false,
+    "local": true,
+    "farm": "مزارع القصيم",
+    "harvest": "منذ يومين",
+    "distanceKm": 175,
+    "ecoScore": 88,
+    "shelfDays": 7,
+    "ripeness": {
+      "current": 80,
+      "idealIn": 0
+    },
+    "carbonKg": 0.5,
+    "farmerShare": 50,
+    "peakFlavorIn": 0,
+    "peakBoost": 0,
+    "glycemic": 15,
+    "taste": {
+      "sweet": 5,
+      "bitter": 0,
+      "crunch": 6,
+      "acid": 5
+    },
+    "tags": [
+      "سلطة"
+    ],
+    "suitable": [
+      "diabetes",
+      "kids",
+      "athletes",
+      "pregnancy"
+    ],
+    "nutrition": {
+      "calories": 18,
+      "vitaminC": 23,
+      "fiber": 1.2,
+      "iron": 0.3,
+      "protein": 0.9,
+      "potassium": 237
+    },
+    "story": "طماطم صغيرة حلوة من القصيم.",
+    "description": "طماطم كرزية حلوة."
+  },
+  {
+    "id": 8,
+    "name": "موز إكوادوري",
+    "price": 5.5,
+    "oldPrice": null,
+    "category": "فواكه",
+    "image": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.8,
+    "reviews": 203,
+    "stock": 100,
+    "unit": "كجم",
+    "badge": null,
+    "organic": false,
+    "local": false,
+    "farm": "مزارع إكوادور",
+    "harvest": "منذ أسبوع",
+    "distanceKm": 3500,
+    "ecoScore": 65,
+    "shelfDays": 6,
+    "ripeness": {
+      "current": 55,
+      "idealIn": 2
+    },
+    "carbonKg": 1.9,
+    "farmerShare": 28,
+    "peakFlavorIn": 2,
+    "peakBoost": 15,
+    "glycemic": 50,
+    "taste": {
+      "sweet": 8,
+      "bitter": 0,
+      "crunch": 2,
+      "acid": 2
+    },
+    "tags": [
+      "طاقة"
+    ],
+    "suitable": [
+      "athletes",
+      "kids"
+    ],
+    "nutrition": {
+      "calories": 89,
+      "vitaminC": 15,
+      "fiber": 2.6,
+      "iron": 0.3,
+      "protein": 1.1,
+      "potassium": 358
+    },
+    "story": "يُشحن في درجة حرارة محكمة للحفاظ على النشا.",
+    "description": "موز طازج."
+  },
+  {
+    "id": 9,
+    "name": "خيار بلدي",
+    "price": 4,
+    "oldPrice": null,
+    "category": "خضروات",
+    "image": "https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.4,
+    "reviews": 78,
+    "stock": 60,
+    "unit": "كجم",
+    "badge": null,
+    "organic": true,
+    "local": true,
+    "farm": "مزارع الرياض",
+    "harvest": "اليوم",
+    "distanceKm": 25,
+    "ecoScore": 96,
+    "shelfDays": 8,
+    "ripeness": {
+      "current": 95,
+      "idealIn": 0
+    },
+    "carbonKg": 0.3,
+    "farmerShare": 62,
+    "peakFlavorIn": 0,
+    "peakBoost": 0,
+    "glycemic": 15,
+    "taste": {
+      "sweet": 2,
+      "bitter": 0,
+      "crunch": 8,
+      "acid": 3
+    },
+    "tags": [
+      "مرطب"
+    ],
+    "suitable": [
+      "diabetes",
+      "kids",
+      "athletes",
+      "pregnancy",
+      "kidney"
+    ],
+    "nutrition": {
+      "calories": 15,
+      "vitaminC": 5,
+      "fiber": 0.5,
+      "iron": 0.3,
+      "protein": 0.7,
+      "potassium": 147
+    },
+    "story": "من مزارع قريبة جداً حول الرياض.",
+    "description": "خيار بلدي طازج."
+  },
+  {
+    "id": 10,
+    "name": "أناناس طازج",
+    "price": 13,
+    "oldPrice": 16,
+    "category": "فواكه",
+    "image": "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.8,
+    "reviews": 112,
+    "stock": 18,
+    "unit": "حبة",
+    "badge": "عرض",
+    "organic": false,
+    "local": false,
+    "farm": "مزارع مختارة",
+    "harvest": "منذ 5 أيام",
+    "distanceKm": 1800,
+    "ecoScore": 70,
+    "shelfDays": 5,
+    "ripeness": {
+      "current": 60,
+      "idealIn": 2
+    },
+    "carbonKg": 2.1,
+    "farmerShare": 33,
+    "peakFlavorIn": 2,
+    "peakBoost": 14,
+    "glycemic": 50,
+    "taste": {
+      "sweet": 8,
+      "bitter": 0,
+      "crunch": 4,
+      "acid": 6
+    },
+    "tags": [
+      "هضم"
+    ],
+    "suitable": [
+      "athletes"
+    ],
+    "nutrition": {
+      "calories": 50,
+      "vitaminC": 79,
+      "fiber": 1.4,
+      "iron": 0.3,
+      "protein": 0.5,
+      "potassium": 109
+    },
+    "story": "يُختار عند درجة نضج متوسطة ليكتمل في الطريق.",
+    "description": "أناناس حلو."
+  },
+  {
+    "id": 11,
+    "name": "فلفل ملون",
+    "price": 9.5,
+    "oldPrice": null,
+    "category": "خضروات",
+    "image": "https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.6,
+    "reviews": 65,
+    "stock": 35,
+    "unit": "كجم",
+    "badge": null,
+    "organic": true,
+    "local": true,
+    "farm": "مزارع الخرج",
+    "harvest": "منذ يوم",
+    "distanceKm": 48,
+    "ecoScore": 90,
+    "shelfDays": 9,
+    "ripeness": {
+      "current": 88,
+      "idealIn": 0
+    },
+    "carbonKg": 0.55,
+    "farmerShare": 58,
+    "peakFlavorIn": 0,
+    "peakBoost": 0,
+    "glycemic": 15,
+    "taste": {
+      "sweet": 4,
+      "bitter": 1,
+      "crunch": 7,
+      "acid": 3
+    },
+    "tags": [
+      "فيتامين سي"
+    ],
+    "suitable": [
+      "diabetes",
+      "athletes",
+      "pregnancy",
+      "kids"
+    ],
+    "nutrition": {
+      "calories": 31,
+      "vitaminC": 213,
+      "fiber": 2.1,
+      "iron": 0.4,
+      "protein": 1,
+      "potassium": 211
+    },
+    "story": "ثلاثة ألوان من نفس المزرعة لضمان التناسق.",
+    "description": "فلفل ملون."
+  },
+  {
+    "id": 12,
+    "name": "كيوي أخضر",
+    "price": 10,
+    "oldPrice": 12,
+    "category": "فواكه",
+    "image": "https://images.unsplash.com/photo-1585059895524-72359e0618f2?auto=format&fit=crop&w=600&q=80",
+    "rating": 4.7,
+    "reviews": 91,
+    "stock": 22,
+    "unit": "كجم",
+    "badge": "جديد",
+    "organic": true,
+    "local": false,
+    "farm": "مزارع نيوزيلندا",
+    "harvest": "منذ أسبوع",
+    "distanceKm": 14000,
+    "ecoScore": 74,
+    "shelfDays": 8,
+    "ripeness": {
+      "current": 50,
+      "idealIn": 3
+    },
+    "carbonKg": 2.8,
+    "farmerShare": 30,
+    "peakFlavorIn": 3,
+    "peakBoost": 16,
+    "glycemic": 50,
+    "taste": {
+      "sweet": 5,
+      "bitter": 1,
+      "crunch": 3,
+      "acid": 7
+    },
+    "tags": [
+      "فيتامين سي"
+    ],
+    "suitable": [
+      "athletes",
+      "kids",
+      "pregnancy"
+    ],
+    "nutrition": {
+      "calories": 61,
+      "vitaminC": 154,
+      "fiber": 3,
+      "iron": 0.3,
+      "protein": 1.1,
+      "potassium": 312
+    },
+    "story": "يُشحن بارداً ويُنضج تدريجياً بعد الوصول.",
+    "description": "كيوي غني بفيتامين سي."
+  }
+]
