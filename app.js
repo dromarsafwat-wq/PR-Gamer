@@ -1,526 +1,1035 @@
-/**
- * فريش مارت برو v5 — Global-Level Concepts
- * Digital Kitchen Twin • Multi-Objective Optimizer • Taste DNA
- * Household Conflict Resolver • Self-Correcting Subscription • Provenance
- */
+(() => {
+  "use strict";
 
-const products = [
-  {id:1,name:"مانجو يمني فاخر",price:14,oldPrice:18,category:"فواكه",image:"https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=600&q=80",rating:4.9,reviews:128,stock:45,unit:"كجم",badge:"عرض",organic:true,local:false,farm:"مزارع تهامة",harvest:"منذ يومين",distanceKm:420,ecoScore:82,shelfDays:5,ripeness:{current:65,idealIn:2},carbonKg:1.8,farmerShare:42,peakFlavorIn:3,peakBoost:18,glycemic:55,taste:{sweet:8,bitter:1,crunch:3,acid:4},tags:["حلو","عصير"],suitable:["kids","athletes"],nutrition:{calories:60,vitaminC:36,fiber:3,iron:0.2,protein:0.8,potassium:168},story:"يُقطف من أشجار معمرة في تهامة، ويصل خلال 48 ساعة.",description:"مانجو يمني طازج."},
-  {id:2,name:"توت أسود عضوي",price:9,oldPrice:11,category:"فواكه",image:"https://images.unsplash.com/photo-1498557850523-fd3d118b962e?auto=format&fit=crop&w=600&q=80",rating:4.7,reviews:89,stock:12,unit:"علبة",badge:"كمية محدودة",organic:true,local:false,farm:"مزارع عضوية - القصيم",harvest:"اليوم",distanceKm:180,ecoScore:91,shelfDays:3,ripeness:{current:85,idealIn:0},carbonKg:0.9,farmerShare:48,peakFlavorIn:0,peakBoost:0,glycemic:25,taste:{sweet:6,bitter:2,crunch:2,acid:5},tags:["مضادات أكسدة"],suitable:["diabetes","kids","athletes"],nutrition:{calories:43,vitaminC:35,fiber:5,iron:0.6,protein:1.4,potassium:162},story:"يُزرع بدون مبيدات ويُحصد يدوياً عند اكتمال اللون.",description:"توت أسود عضوي."},
-  {id:3,name:"برتقال فالنسيا",price:7,oldPrice:null,category:"فواكه",image:"https://images.unsplash.com/photo-1547514701-4278210176eb?auto=format&fit=crop&w=600&q=80",rating:4.8,reviews:215,stock:80,unit:"كجم",badge:null,organic:false,local:true,farm:"مزارع الأحساء",harvest:"منذ 3 أيام",distanceKm:65,ecoScore:78,shelfDays:10,ripeness:{current:70,idealIn:1},carbonKg:0.6,farmerShare:55,peakFlavorIn:1,peakBoost:12,glycemic:40,taste:{sweet:7,bitter:1,crunch:2,acid:6},tags:["فيتامين سي"],suitable:["kids","athletes","pregnancy"],nutrition:{calories:47,vitaminC:92,fiber:2.4,iron:0.1,protein:0.9,potassium:181},story:"من واحات الأحساء، رحلة قصيرة تحافظ على العصارة.",description:"برتقال فالنسيا عصيري."},
-  {id:4,name:"عنب أخضر بدون بذور",price:11,oldPrice:14,category:"فواكه",image:"https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=600&q=80",rating:4.6,reviews:67,stock:30,unit:"كجم",badge:"عرض",organic:true,local:false,farm:"مزارع الطائف",harvest:"منذ يوم",distanceKm:290,ecoScore:85,shelfDays:6,ripeness:{current:75,idealIn:1},carbonKg:1.1,farmerShare:40,peakFlavorIn:2,peakBoost:10,glycemic:45,taste:{sweet:7,bitter:0,crunch:7,acid:3},tags:["مقرمش"],suitable:["kids"],nutrition:{calories:69,vitaminC:4,fiber:0.9,iron:0.4,protein:0.7,potassium:191},story:"عنب جبلي من الطائف، قوام مقرمش مميز.",description:"عنب أخضر مقرمش."},
-  {id:5,name:"فراولة طازجة",price:12.5,oldPrice:15,category:"فواكه",image:"https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&w=600&q=80",rating:4.9,reviews:342,stock:25,unit:"علبة",badge:"الأكثر مبيعاً",organic:true,local:true,farm:"مزارع الخرج",harvest:"اليوم",distanceKm:45,ecoScore:94,shelfDays:3,ripeness:{current:90,idealIn:0},carbonKg:0.7,farmerShare:52,peakFlavorIn:0,peakBoost:5,glycemic:25,taste:{sweet:8,bitter:0,crunch:3,acid:4},tags:["فيتامين سي"],suitable:["kids","athletes","pregnancy"],nutrition:{calories:32,vitaminC:98,fiber:2,iron:0.4,protein:0.7,potassium:153},story:"تُقطف فجراً وتصل في نفس اليوم.",description:"فراولة حمراء طازجة."},
-  {id:6,name:"أفوكادو هاس",price:8.5,oldPrice:null,category:"خضروات",image:"https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?auto=format&fit=crop&w=600&q=80",rating:4.7,reviews:156,stock:40,unit:"حبة",badge:null,organic:true,local:false,farm:"مزارع مستوردة",harvest:"منذ 4 أيام",distanceKm:1200,ecoScore:71,shelfDays:5,ripeness:{current:40,idealIn:3},carbonKg:2.4,farmerShare:35,peakFlavorIn:3,peakBoost:22,glycemic:10,taste:{sweet:2,bitter:1,crunch:1,acid:1},tags:["دهون صحية"],suitable:["diabetes","athletes","pregnancy"],nutrition:{calories:160,vitaminC:10,fiber:7,iron:0.6,protein:2,potassium:485},story:"يُختار عند درجة نضج تسمح بالوصول مثالي.",description:"أفوكادو هاس كريمي."},
-  {id:7,name:"طماطم كرزية",price:6,oldPrice:7.5,category:"خضروات",image:"https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=600&q=80",rating:4.5,reviews:94,stock:55,unit:"علبة",badge:"عرض",organic:false,local:true,farm:"مزارع القصيم",harvest:"منذ يومين",distanceKm:175,ecoScore:88,shelfDays:7,ripeness:{current:80,idealIn:0},carbonKg:0.5,farmerShare:50,peakFlavorIn:0,peakBoost:0,glycemic:15,taste:{sweet:5,bitter:0,crunch:6,acid:5},tags:["سلطة"],suitable:["diabetes","kids","athletes","pregnancy"],nutrition:{calories:18,vitaminC:23,fiber:1.2,iron:0.3,protein:0.9,potassium:237},story:"طماطم صغيرة حلوة من القصيم.",description:"طماطم كرزية حلوة."},
-  {id:8,name:"موز إكوادوري",price:5.5,oldPrice:null,category:"فواكه",image:"https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=600&q=80",rating:4.8,reviews:203,stock:100,unit:"كجم",badge:null,organic:false,local:false,farm:"مزارع إكوادور",harvest:"منذ أسبوع",distanceKm:3500,ecoScore:65,shelfDays:6,ripeness:{current:55,idealIn:2},carbonKg:1.9,farmerShare:28,peakFlavorIn:2,peakBoost:15,glycemic:50,taste:{sweet:8,bitter:0,crunch:2,acid:2},tags:["طاقة"],suitable:["athletes","kids"],nutrition:{calories:89,vitaminC:15,fiber:2.6,iron:0.3,protein:1.1,potassium:358},story:"يُشحن في درجة حرارة محكمة للحفاظ على النشا.",description:"موز طازج."},
-  {id:9,name:"خيار بلدي",price:4,oldPrice:null,category:"خضروات",image:"https://images.unsplash.com/photo-1449300079323-02e209d9d3a6?auto=format&fit=crop&w=600&q=80",rating:4.4,reviews:78,stock:60,unit:"كجم",badge:null,organic:true,local:true,farm:"مزارع الرياض",harvest:"اليوم",distanceKm:25,ecoScore:96,shelfDays:8,ripeness:{current:95,idealIn:0},carbonKg:0.3,farmerShare:62,peakFlavorIn:0,peakBoost:0,glycemic:15,taste:{sweet:2,bitter:0,crunch:8,acid:3},tags:["مرطب"],suitable:["diabetes","kids","athletes","pregnancy","kidney"],nutrition:{calories:15,vitaminC:5,fiber:0.5,iron:0.3,protein:0.7,potassium:147},story:"من مزارع قريبة جداً حول الرياض.",description:"خيار بلدي طازج."},
-  {id:10,name:"أناناس طازج",price:13,oldPrice:16,category:"فواكه",image:"https://images.unsplash.com/photo-1550258987-190a2d41a8ba?auto=format&fit=crop&w=600&q=80",rating:4.8,reviews:112,stock:18,unit:"حبة",badge:"عرض",organic:false,local:false,farm:"مزارع مختارة",harvest:"منذ 5 أيام",distanceKm:1800,ecoScore:70,shelfDays:5,ripeness:{current:60,idealIn:2},carbonKg:2.1,farmerShare:33,peakFlavorIn:2,peakBoost:14,glycemic:50,taste:{sweet:8,bitter:0,crunch:4,acid:6},tags:["هضم"],suitable:["athletes"],nutrition:{calories:50,vitaminC:79,fiber:1.4,iron:0.3,protein:0.5,potassium:109},story:"يُختار عند درجة نضج متوسطة ليكتمل في الطريق.",description:"أناناس حلو."},
-  {id:11,name:"فلفل ملون",price:9.5,oldPrice:null,category:"خضروات",image:"https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?auto=format&fit=crop&w=600&q=80",rating:4.6,reviews:65,stock:35,unit:"كجم",badge:null,organic:true,local:true,farm:"مزارع الخرج",harvest:"منذ يوم",distanceKm:48,ecoScore:90,shelfDays:9,ripeness:{current:88,idealIn:0},carbonKg:0.55,farmerShare:58,peakFlavorIn:0,peakBoost:0,glycemic:15,taste:{sweet:4,bitter:1,crunch:7,acid:3},tags:["فيتامين سي"],suitable:["diabetes","athletes","pregnancy","kids"],nutrition:{calories:31,vitaminC:213,fiber:2.1,iron:0.4,protein:1,potassium:211},story:"ثلاثة ألوان من نفس المزرعة لضمان التناسق.",description:"فلفل ملون."},
-  {id:12,name:"كيوي أخضر",price:10,oldPrice:12,category:"فواكه",image:"https://images.unsplash.com/photo-1585059895524-72359e0618f2?auto=format&fit=crop&w=600&q=80",rating:4.7,reviews:91,stock:22,unit:"كجم",badge:"جديد",organic:true,local:false,farm:"مزارع نيوزيلندا",harvest:"منذ أسبوع",distanceKm:14000,ecoScore:74,shelfDays:8,ripeness:{current:50,idealIn:3},carbonKg:2.8,farmerShare:30,peakFlavorIn:3,peakBoost:16,glycemic:50,taste:{sweet:5,bitter:1,crunch:3,acid:7},tags:["فيتامين سي"],suitable:["athletes","kids","pregnancy"],nutrition:{calories:61,vitaminC:154,fiber:3,iron:0.3,protein:1.1,potassium:312},story:"يُشحن بارداً ويُنضج تدريجياً بعد الوصول.",description:"كيوي غني بفيتامين سي."}
-];
+  const form = document.getElementById("portfolio-form");
+  const stages = Array.from(document.querySelectorAll(".form-stage"));
+  const previewFrame = document.getElementById("preview-frame");
+  const progressWrap = document.getElementById("progress-wrap");
+  const nextButton = document.getElementById("next-button");
+  const backButton = document.getElementById("back-button");
+  const confirmButton = document.getElementById("confirm-button");
+  const saveFolderButton = document.getElementById("save-folder-button");
+  const openPreviewButton = document.getElementById("open-preview-button");
+  const errorMessage = document.getElementById("form-error");
+  const operationStatus = document.getElementById("operation-status");
+  const draftStatus = document.getElementById("draft-status");
+  const photoInput = document.getElementById("photo-input");
+  const photoStatus = document.getElementById("photo-status");
+  const logoInput = document.getElementById("logo-input");
+  const logoStatus = document.getElementById("logo-status");
+  const previewPageControls = document.getElementById("preview-page-controls");
+  const projectsList = document.getElementById("projects-list");
+  const projectTemplate = document.getElementById("project-template");
+  const themes = {
+    violet: { bg: "#ffffff", text: "#202235", accent: "#7159df", accentText: "#ffffff", muted: "#6d7282", line: "#e9eaf0", surface: "#ffffff" },
+    ocean: { bg: "#ffffff", text: "#202235", accent: "#257ca8", accentText: "#ffffff", muted: "#6d7282", line: "#e9eaf0", surface: "#ffffff" },
+    forest: { bg: "#ffffff", text: "#202235", accent: "#23876e", accentText: "#ffffff", muted: "#6d7282", line: "#e9eaf0", surface: "#ffffff" },
+    sunset: { bg: "#ffffff", text: "#202235", accent: "#d66b55", accentText: "#202235", muted: "#6d7282", line: "#e9eaf0", surface: "#ffffff" },
+    gold: { bg: "#0a0a0a", text: "#f5f5f5", accent: "#d4af37", accentText: "#0a0a0a", muted: "#b7b4aa", line: "#39362d", surface: "#11110f" },
+    midnight: { bg: "#0f172a", text: "#e2e8f0", accent: "#38bdf8", accentText: "#0f172a", muted: "#a6b1c2", line: "#334155", surface: "#172238" },
+    emerald: { bg: "#064e3b", text: "#ecfdf5", accent: "#10b981", accentText: "#064e3b", muted: "#b8ddcf", line: "#246b55", surface: "#075640" },
+    rose: { bg: "#fdf2f8", text: "#831843", accent: "#ec4899", accentText: "#831843", muted: "#9d5577", line: "#f2cddd", surface: "#fff8fc" }
+  };
+  const layoutStyles = ["minimal", "luxury", "vibrant"];
+  let currentStage = 0;
+  let photoDataUrl = "";
+  let photoExtension = "";
+  let logoDataUrl = "";
+  let logoExtension = "";
+  let activePreviewPage = "home";
+  let previewTimer;
+  let draftTimer;
+  let draftDirty = false;
+  let isGenerating = false;
+  let currentPreviewUrl = "";
+  const previewTabUrls = [];
+  const draftKey = "medad-portfolio-draft-v1";
 
-const IDEAL = {vitaminC:100,fiber:25,iron:10,potassium:3500,protein:50};
-
-// ===== STATE =====
-let cart = JSON.parse(localStorage.getItem("fm_v5_cart")||"[]");
-let wishlist = JSON.parse(localStorage.getItem("fm_wish")||"[]");
-let compareList = JSON.parse(localStorage.getItem("fm_compare")||"[]");
-let family = JSON.parse(localStorage.getItem("fm_v5_family")||JSON.stringify({
-  members: [
-    {id:1, name:"أنت", role:"primary", prefs:{sweet:6,bitter:3,crunch:5,acid:4}, restrictions:[], goals:["health"]},
-    {id:2, name:"الابن", role:"child", prefs:{sweet:9,bitter:1,crunch:7,acid:3}, restrictions:["no_bitter"], goals:["kids"]}
-  ]
-}));
-let kitchen = JSON.parse(localStorage.getItem("fm_v5_kitchen")||JSON.stringify({
-  // Digital Kitchen Twin - simulated current inventory
-  items: [
-    {productId:9, qty:0.4, expiresIn:5, status:"good"},
-    {productId:3, qty:1.2, expiresIn:7, status:"good"},
-    {productId:6, qty:2, expiresIn:2, status:"ripening"}
-  ]
-}));
-let objectives = JSON.parse(localStorage.getItem("fm_v5_obj")||JSON.stringify({
-  health:40, budget:25, waste:20, sustainability:10, taste:5
-}));
-let tasteDNA = JSON.parse(localStorage.getItem("fm_v5_taste")||JSON.stringify({
-  sweet:6, bitter:3, crunch:5, acid:4, samples:0
-}));
-let condition = localStorage.getItem("fm_condition")||"none";
-let greenPoints = parseInt(localStorage.getItem("fm_green")||"0");
-let history = JSON.parse(localStorage.getItem("fm_history")||JSON.stringify({
-  weeks:[
-    {consumed:{vitaminC:70,fiber:18,iron:6,potassium:2200,protein:35},wasted:[{id:1,qty:0.8},{id:6,qty:1}]},
-    {consumed:{vitaminC:85,fiber:20,iron:7,potassium:2500,protein:40},wasted:[{id:5,qty:0.5}]},
-    {consumed:{vitaminC:60,fiber:15,iron:5,potassium:1800,protein:30},wasted:[{id:1,qty:1.2},{id:8,qty:0.6}]},
-    {consumed:{vitaminC:90,fiber:22,iron:8,potassium:2800,protein:42},wasted:[]}
-  ],
-  totalWasteCost:47.5
-}));
-let currentCategory="الكل", currentFilters={organic:false,local:false,lowCal:false,lowCarbon:false}, searchQuery="";
-
-document.addEventListener("DOMContentLoaded",()=>{
-  renderProducts(); updateCartUI(); updateWishlistUI(); updateCompareUI();
-  updateGreenPointsUI(); updateFamilyBadge(); setupEvents(); checkDark();
-  renderWhatsFresh(); renderKitchenTwin(); renderObjectives(); renderTasteDNA();
-  renderNutritionGap();
-});
-
-function setupEvents(){
-  document.getElementById("searchInput")?.addEventListener("input",e=>{searchQuery=e.target.value.trim();renderProducts();});
-  document.querySelectorAll(".cat-chip").forEach(chip=>chip.addEventListener("click",()=>{
-    document.querySelectorAll(".cat-chip").forEach(c=>c.classList.remove("active"));
-    chip.classList.add("active"); currentCategory=chip.dataset.cat; renderProducts();
-  }));
-  document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>{
-    const k=btn.dataset.filter; currentFilters[k]=!currentFilters[k];
-    btn.classList.toggle("active",currentFilters[k]); renderProducts();
-  }));
-  document.getElementById("darkToggle")?.addEventListener("click",toggleDark);
-  document.getElementById("cartOverlay")?.addEventListener("click",closeCart);
-}
-
-// ===== DIGITAL KITCHEN TWIN =====
-function renderKitchenTwin(){
-  const el=document.getElementById("kitchenTwinPanel"); if(!el) return;
-  const items = kitchen.items.map(it=>{
-    const p=products.find(x=>x.id===it.productId);
-    if(!p) return null;
-    const urgency = it.expiresIn<=2 ? "text-red-600" : it.expiresIn<=4 ? "text-amber-600" : "text-green-600";
-    return {p, ...it, urgency};
-  }).filter(Boolean);
-
-  el.innerHTML = `<div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-gray-100 dark:border-slate-700">
-    <div class="flex items-center justify-between mb-3">
-      <h3 class="font-bold text-lg">التوأم الرقمي للمطبخ</h3>
-      <button onclick="simulateDeliveryConfirm()" class="text-xs bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full font-bold">تأكيد توصيل تجريبي</button>
-    </div>
-    <p class="text-xs text-gray-500 mb-4">ما يوجد حالياً في ثلاجتك (محاكاة) — الاقتراحات تُحسب بناءً عليه</p>
-    ${items.length ? `<div class="space-y-2 mb-4">${items.map(it=>`
-      <div class="flex items-center gap-2 p-2 rounded-xl bg-gray-50 dark:bg-slate-900">
-        <img src="${it.p.image}" class="w-9 h-9 rounded-lg object-cover">
-        <div class="flex-1 min-w-0">
-          <p class="text-sm font-medium truncate">${it.p.name}</p>
-          <p class="text-[10px] ${it.urgency}">متبقي ≈ ${it.expiresIn} يوم • ${it.qty} ${it.p.unit}</p>
-        </div>
-        <span class="text-[10px] px-2 py-0.5 rounded-full ${it.status==='ripening'?'bg-amber-100 text-amber-700':'bg-green-100 text-green-700'}">${it.status==='ripening'?'ينضج':'جيد'}</span>
-      </div>`).join("")}</div>
-      <p class="text-[11px] text-indigo-600 font-medium">💡 النظام يعطي أولوية لاستخدام ما سيفسد قريباً في الوصفات والصناديق</p>`
-    : `<p class="text-sm text-gray-500">المطبخ فارغ حالياً — اطلب وأكد الاستلام لبناء التوأم</p>`}
-  </div>`;
-}
-
-function simulateDeliveryConfirm(){
-  // Add current cart items into kitchen twin with predicted expiry
-  cart.forEach(item=>{
-    const existing = kitchen.items.find(k=>k.productId===item.id);
-    const p = products.find(x=>x.id===item.id);
-    const expiresIn = p ? Math.max(1, p.shelfDays - 1) : 5;
-    if(existing){ existing.qty += item.qty; existing.expiresIn = Math.min(existing.expiresIn, expiresIn); }
-    else kitchen.items.push({productId:item.id, qty:item.qty, expiresIn, status: (p&&p.ripeness.current<60)?'ripening':'good'});
-  });
-  localStorage.setItem("fm_v5_kitchen", JSON.stringify(kitchen));
-  renderKitchenTwin();
-  showToast("تم تحديث التوأم الرقمي للمطبخ بعد تأكيد التوصيل");
-}
-
-function getExpiringSoon(){
-  return kitchen.items.filter(it=>it.expiresIn<=3).map(it=>{
-    const p=products.find(x=>x.id===it.productId);
-    return p ? {...it, p} : null;
-  }).filter(Boolean);
-}
-
-// ===== MULTI-OBJECTIVE OPTIMIZER =====
-function renderObjectives(){
-  const el=document.getElementById("objectivesPanel"); if(!el) return;
-  const keys = [
-    {k:"health", label:"صحة", color:"bg-green-500"},
-    {k:"budget", label:"ميزانية", color:"bg-blue-500"},
-    {k:"waste", label:"تقليل هدر", color:"bg-amber-500"},
-    {k:"sustainability", label:"استدامة", color:"bg-emerald-500"},
-    {k:"taste", label:"طعم", color:"bg-pink-500"}
-  ];
-  el.innerHTML = `<div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-gray-100 dark:border-slate-700">
-    <h3 class="font-bold text-lg mb-1">محرك الأهداف المتعددة</h3>
-    <p class="text-xs text-gray-500 mb-4">حرّك الأوزان — المجموع يُعدَّل تلقائياً إلى 100%</p>
-    <div class="space-y-3 mb-4">${keys.map(o=>`
-      <div>
-        <div class="flex justify-between text-xs mb-1"><span>${o.label}</span><span class="font-bold" id="objVal_${o.k}">${objectives[o.k]}%</span></div>
-        <input type="range" min="0" max="60" value="${objectives[o.k]}" class="w-full accent-green-600"
-          oninput="updateObjective('${o.k}', this.value)">
-      </div>`).join("")}</div>
-    <button onclick="runMultiObjectiveCart()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl text-sm">ابنِ سلة محسّنة حسب الأوزان</button>
-  </div>`;
-}
-
-function updateObjective(key, val){
-  objectives[key] = parseInt(val);
-  // Normalize to ~100
-  const total = Object.values(objectives).reduce((a,b)=>a+b,0) || 1;
-  Object.keys(objectives).forEach(k=> objectives[k] = Math.round((objectives[k]/total)*100));
-  // Fix rounding
-  const diff = 100 - Object.values(objectives).reduce((a,b)=>a+b,0);
-  objectives.health = Math.max(0, objectives.health + diff);
-  localStorage.setItem("fm_v5_obj", JSON.stringify(objectives));
-  Object.keys(objectives).forEach(k=>{
-    const el=document.getElementById("objVal_"+k); if(el) el.textContent=objectives[k]+"%";
-  });
-}
-
-function scoreProductForObjectives(p){
-  // Higher is better for each dimension then weighted
-  const healthScore = (p.nutrition.vitaminC/200 + p.nutrition.fiber/10 + p.nutrition.iron/1) * 30;
-  const budgetScore = Math.max(0, 20 - p.price) * 2; // cheaper better
-  const wasteScore = p.shelfDays * 3 + (kitchen.items.find(k=>k.productId===p.id) ? -10 : 0); // longer shelf + not already having lots
-  const sustainScore = p.ecoScore/5 + (p.local?8:0) + (p.organic?5:0) - p.carbonKg*2;
-  const tasteScore = tasteMatchScore(p) * 3;
-  return (
-    healthScore * (objectives.health/100) +
-    budgetScore * (objectives.budget/100) +
-    wasteScore * (objectives.waste/100) +
-    sustainScore * (objectives.sustainability/100) +
-    tasteScore * (objectives.taste/100)
-  );
-}
-
-function runMultiObjectiveCart(){
-  cart = [];
-  const scored = products.map(p=>({p, score: scoreProductForObjectives(p)}))
-    .sort((a,b)=>b.score-a.score);
-  // Take top diversified
-  const picked = [];
-  const cats = new Set();
-  for(const s of scored){
-    if(picked.length>=6) break;
-    if(cats.has(s.p.category) && picked.length>=3) continue;
-    picked.push(s);
-    cats.add(s.p.category);
+  function selectedMode() {
+    return document.querySelector('input[name="site-mode"]:checked').value;
   }
-  // Prefer using expiring kitchen items in reasoning
-  const expiring = getExpiringSoon();
-  cart = picked.map(({p,score})=>{
-    let reason = `درجة ${score.toFixed(1)} حسب أوزانك`;
-    if(expiring.find(e=>e.productId===p.id)) reason += " • موجود عندك وسينتهي قريباً";
-    return {id:p.id, qty: family.members.length>=3?1.5:1, name:p.name, price:p.price, image:p.image, unit:p.unit,
-      nutrition:p.nutrition, shelfDays:p.shelfDays, carbonKg:p.carbonKg, farmerShare:p.farmerShare, reason};
-  });
-  saveCart(); updateCartUI(); openCart();
-  showToast("تم بناء سلة محسّنة حسب أوزان الأهداف");
-}
 
-// ===== TASTE DNA =====
-function tasteMatchScore(p){
-  if(!p.taste) return 5;
-  const d = Math.abs(p.taste.sweet-tasteDNA.sweet) + Math.abs(p.taste.bitter-tasteDNA.bitter)*1.2
-    + Math.abs(p.taste.crunch-tasteDNA.crunch) + Math.abs(p.taste.acid-tasteDNA.acid);
-  return Math.max(0, 10 - d/2);
-}
-
-function renderTasteDNA(){
-  const el=document.getElementById("tasteDNAPanel"); if(!el) return;
-  el.innerHTML = `<div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-gray-100 dark:border-slate-700">
-    <h3 class="font-bold text-lg mb-1">بصمة الطعم (Taste DNA)</h3>
-    <p class="text-xs text-gray-500 mb-4">تتعلم من اختياراتك • العينات: ${tasteDNA.samples}</p>
-    <div class="grid grid-cols-2 gap-3 text-sm mb-3">
-      <div><span class="text-gray-500">حلاوة</span><div class="font-bold">${tasteDNA.sweet}/10</div></div>
-      <div><span class="text-gray-500">مرارة</span><div class="font-bold">${tasteDNA.bitter}/10</div></div>
-      <div><span class="text-gray-500">قرمشة</span><div class="font-bold">${tasteDNA.crunch}/10</div></div>
-      <div><span class="text-gray-500">حموضة</span><div class="font-bold">${tasteDNA.acid}/10</div></div>
-    </div>
-    <p class="text-[11px] text-gray-500">كل إضافة للسلة تُحدّث البصمة تدريجياً وتؤثر على الترتيب والاقتراحات.</p>
-  </div>`;
-}
-
-function learnTasteFromProduct(p){
-  if(!p.taste) return;
-  const a = 0.15; // learning rate
-  tasteDNA.sweet = Math.round((tasteDNA.sweet*(1-a) + p.taste.sweet*a)*10)/10;
-  tasteDNA.bitter = Math.round((tasteDNA.bitter*(1-a) + p.taste.bitter*a)*10)/10;
-  tasteDNA.crunch = Math.round((tasteDNA.crunch*(1-a) + p.taste.crunch*a)*10)/10;
-  tasteDNA.acid = Math.round((tasteDNA.acid*(1-a) + p.taste.acid*a)*10)/10;
-  tasteDNA.samples++;
-  localStorage.setItem("fm_v5_taste", JSON.stringify(tasteDNA));
-  renderTasteDNA();
-}
-
-// ===== HOUSEHOLD CONFLICT =====
-function detectConflicts(productId){
-  const p = products.find(x=>x.id===productId);
-  if(!p||!p.taste) return [];
-  const conflicts = [];
-  family.members.forEach(m=>{
-    if(m.restrictions?.includes("no_bitter") && p.taste.bitter>=4){
-      conflicts.push({member:m.name, issue:`${m.name} يتجنب المرارة`});
-    }
-    if(m.role==="child" && p.taste.acid>=7){
-      conflicts.push({member:m.name, issue:`الحموضة عالية بالنسبة لـ ${m.name}`});
-    }
-  });
-  return conflicts;
-}
-
-// ===== NUTRITION GAP (kept) =====
-function getAverageIntake(){
-  const weeks=history.weeks||[];
-  if(!weeks.length) return {vitaminC:0,fiber:0,iron:0,potassium:0,protein:0};
-  const sum={vitaminC:0,fiber:0,iron:0,potassium:0,protein:0};
-  weeks.forEach(w=>Object.keys(sum).forEach(k=>sum[k]+=(w.consumed[k]||0)));
-  Object.keys(sum).forEach(k=>sum[k]=Math.round(sum[k]/weeks.length));
-  return sum;
-}
-function getGaps(){
-  const avg=getAverageIntake(); const gaps={}; const members=family.members?.length||2;
-  Object.keys(IDEAL).forEach(k=>{
-    const target=IDEAL[k]*members; const current=avg[k];
-    const pct=Math.round((current/target)*100);
-    gaps[k]={current,target,pct};
-  });
-  return gaps;
-}
-function renderNutritionGap(){
-  const el=document.getElementById("nutritionGapPanel"); if(!el) return;
-  const gaps=getGaps();
-  const labels={vitaminC:"فيتامين سي",fiber:"الألياف",iron:"الحديد",potassium:"البوتاسيوم",protein:"البروتين"};
-  el.innerHTML=`<div class="bg-white dark:bg-slate-800 rounded-2xl p-5 border border-gray-100 dark:border-slate-700">
-    <h3 class="font-bold text-lg mb-3">الفجوة الغذائية</h3>
-    <div class="space-y-2">${Object.entries(gaps).map(([k,g])=>`
-      <div class="flex justify-between text-xs mb-0.5"><span>${labels[k]}</span><span class="font-bold ${g.pct<70?"text-red-500":g.pct<90?"text-amber-500":"text-green-600"}">${g.pct}%</span></div>
-      <div class="h-1.5 bg-gray-100 dark:bg-slate-700 rounded-full overflow-hidden mb-2"><div class="h-full rounded-full ${g.pct<70?"bg-red-500":g.pct<90?"bg-amber-500":"bg-green-500"}" style="width:${Math.min(100,g.pct)}%"></div></div>
-    `).join("")}</div>
-  </div>`;
-}
-
-// ===== CORE RENDER / CART =====
-function nutritionPerRiyal(p){ return Math.round(((p.nutrition.vitaminC*0.35+p.nutrition.fiber*6+p.nutrition.protein*4)/p.price)*10)/10; }
-function ripenessLabel(r){ if(r>=85) return {text:"جاهز اليوم",color:"bg-green-500"}; if(r>=60) return {text:"يقترب",color:"bg-amber-500"}; return {text:"ينضج",color:"bg-orange-500"}; }
-
-function getFiltered(){
-  return products.filter(p=>{
-    const matchCat=currentCategory==="الكل"||p.category===currentCategory;
-    const matchSearch=!searchQuery||p.name.includes(searchQuery)||(p.tags||[]).some(t=>t.includes(searchQuery));
-    const matchOrg=!currentFilters.organic||p.organic;
-    const matchLocal=!currentFilters.local||p.local;
-    const matchCal=!currentFilters.lowCal||p.nutrition.calories<50;
-    const matchCarbon=!currentFilters.lowCarbon||p.carbonKg<1;
-    return matchCat&&matchSearch&&matchOrg&&matchLocal&&matchCal&&matchCarbon;
-  }).sort((a,b)=>tasteMatchScore(b)-tasteMatchScore(a)); // Taste DNA ranking
-}
-
-function renderProducts(){
-  const grid=document.getElementById("productsGrid"); if(!grid) return;
-  const filtered=getFiltered();
-  if(!filtered.length){ grid.innerHTML=`<div class="col-span-full text-center py-16"><p class="font-bold">لا توجد منتجات</p></div>`; return; }
-  grid.innerHTML=filtered.map(p=>productCard(p)).join("");
-}
-
-function productCard(p){
-  const inWish=wishlist.includes(p.id), inCompare=compareList.includes(p.id);
-  const npr=nutritionPerRiyal(p); const ripe=ripenessLabel(p.ripeness.current);
-  const peak=p.peakFlavorIn>0?`ذروة بعد ${p.peakFlavorIn}ي (+${p.peakBoost}%)`:"ذروة الآن";
-  const tMatch=Math.round(tasteMatchScore(p));
-  const inKitchen=kitchen.items.find(k=>k.productId===p.id);
-  return `<div class="product-card bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-sm border border-gray-100 dark:border-slate-700 group relative">
-    <div class="relative product-img-wrap aspect-square">
-      <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover" loading="lazy" onerror="this.src='https://placehold.co/400x400/16a34a/fff?text=Fruit'">
-      <div class="absolute top-2 right-2 flex flex-col gap-1">${p.badge?`<span class="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">${p.badge}</span>`:""}
-        ${inKitchen?`<span class="bg-indigo-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">في مطبخك</span>`:""}</div>
-      <div class="absolute top-2 left-2 flex flex-col gap-1">${p.organic?`<span class="bg-green-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">🌱</span>`:""}${p.local?`<span class="bg-blue-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">📍</span>`:""}</div>
-      <div class="absolute bottom-0 left-0 right-0 bg-black/55 px-2 py-1">
-        <div class="flex justify-between text-[10px] text-white"><span>${ripe.text}</span><span>${p.ripeness.current}%</span></div>
-        <div class="h-1 bg-white/30 rounded-full overflow-hidden"><div class="h-full ${ripe.color}" style="width:${p.ripeness.current}%"></div></div>
-      </div>
-      <div class="absolute bottom-6 left-2 right-2 flex justify-between opacity-0 group-hover:opacity-100 transition">
-        <button onclick="toggleWishlist(${p.id})" class="w-8 h-8 bg-white/95 rounded-full shadow text-sm ${inWish?"text-red-500":""}">❤</button>
-        <button onclick="toggleCompare(${p.id})" class="w-8 h-8 bg-white/95 rounded-full shadow text-sm ${inCompare?"text-indigo-600":""}">⚖</button>
-        <button onclick="openQuickView(${p.id})" class="w-8 h-8 bg-white/95 rounded-full shadow text-sm">👁</button>
-      </div>
-    </div>
-    <div class="p-3">
-      <div class="flex items-center gap-1 mb-1 text-[10px] text-gray-400">
-        <span class="text-amber-500">★ ${p.rating}</span>
-        <span class="mr-auto font-bold text-emerald-600">${npr} ن/ر</span>
-        <span class="text-pink-600" title="تطابق الطعم">DNA ${tMatch}</span>
-      </div>
-      <h3 class="font-bold text-sm leading-snug mb-0.5 line-clamp-1">${p.name}</h3>
-      <p class="text-[10px] text-amber-700 dark:text-amber-400 mb-1">🍯 ${peak}</p>
-      <div class="flex justify-between text-[10px] text-gray-500 mb-2"><span>👨‍🌾 ${p.farmerShare}%</span><span>🌍 ${p.carbonKg}</span></div>
-      <div class="flex items-center justify-between">
-        <span class="text-lg font-extrabold text-green-600">${p.price.toFixed(1)}</span>
-        <button onclick="addToCart(${p.id})" class="w-9 h-9 bg-green-600 hover:bg-green-700 text-white rounded-xl font-bold shadow">+</button>
-      </div>
-    </div>
-  </div>`;
-}
-
-function addToCart(id,qty=1){
-  const p=products.find(x=>x.id===id); if(!p) return;
-  const conflicts=detectConflicts(id);
-  const existing=cart.find(i=>i.id===id);
-  if(existing) existing.qty+=qty;
-  else cart.push({id,qty,name:p.name,price:p.price,image:p.image,unit:p.unit,nutrition:p.nutrition,shelfDays:p.shelfDays,carbonKg:p.carbonKg,farmerShare:p.farmerShare});
-  learnTasteFromProduct(p);
-  saveCart(); updateCartUI();
-  if(conflicts.length) showToast(`⚠ تعارض أسرة: ${conflicts[0].issue}`);
-  else showToast(`تمت إضافة "${p.name}"`);
-  openCart();
-}
-function removeFromCart(id){ cart=cart.filter(i=>i.id!==id); saveCart(); updateCartUI(); }
-function updateQty(id,d){ const item=cart.find(i=>i.id===id); if(!item) return; item.qty+=d; if(item.qty<=0) removeFromCart(id); else {saveCart(); updateCartUI();} }
-function saveCart(){ localStorage.setItem("fm_v5_cart",JSON.stringify(cart)); }
-
-function updateCartUI(){
-  const countEl=document.getElementById("cartCount"), totalEl=document.getElementById("cartTotal");
-  const itemsEl=document.getElementById("cartItems"), emptyEl=document.getElementById("cartEmpty"), smartEl=document.getElementById("cartSmartPanel");
-  const totalItems=cart.reduce((s,i)=>s+i.qty,0), totalPrice=cart.reduce((s,i)=>s+i.price*i.qty,0);
-  if(countEl){ countEl.textContent=totalItems; countEl.classList.toggle("hidden",!totalItems); }
-  if(totalEl) totalEl.textContent=totalPrice.toFixed(2)+" ر.س";
-  if(!itemsEl) return;
-  if(!cart.length){ itemsEl.innerHTML=""; emptyEl?.classList.remove("hidden"); if(smartEl) smartEl.innerHTML=""; return; }
-  emptyEl?.classList.add("hidden");
-  itemsEl.innerHTML=cart.map(item=>{
-    const conflicts=detectConflicts(item.id);
-    return `<div class="flex gap-3 py-3 border-b border-gray-100 dark:border-slate-700">
-      <img src="${item.image}" class="w-12 h-12 rounded-xl object-cover">
-      <div class="flex-1 min-w-0">
-        <h4 class="font-bold text-sm truncate">${item.name}</h4>
-        <p class="text-green-600 font-bold text-sm">${item.price.toFixed(2)} ر.س</p>
-        ${item.reason?`<p class="text-[10px] text-indigo-600">${item.reason}</p>`:""}
-        ${conflicts.length?`<p class="text-[10px] text-orange-600">⚠ ${conflicts[0].issue}</p>`:""}
-        <div class="flex items-center gap-2 mt-1">
-          <button onclick="updateQty(${item.id},-1)" class="w-6 h-6 rounded bg-gray-100 dark:bg-slate-700 text-sm">−</button>
-          <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
-          <button onclick="updateQty(${item.id},1)" class="w-6 h-6 rounded bg-gray-100 dark:bg-slate-700 text-sm">+</button>
-        </div>
-        <button onclick="tipFarmer(${item.id})" class="text-[10px] text-amber-700 mt-1">☕ ادعم المزارع</button>
-      </div>
-      <button onclick="removeFromCart(${item.id})" class="text-gray-400">✕</button>
-    </div>`;
-  }).join("");
-  if(smartEl){
-    const n={calories:0,vitaminC:0,fiber:0}; cart.forEach(i=>{const x=i.nutrition||{}; n.calories+=(x.calories||0)*i.qty; n.vitaminC+=(x.vitaminC||0)*i.qty; n.fiber+=(x.fiber||0)*i.qty;});
-    const carbon=cart.reduce((s,i)=>s+(i.carbonKg||0)*i.qty,0);
-    const expiring=getExpiringSoon();
-    smartEl.innerHTML=`<div class="mt-3 space-y-2 text-xs">
-      <div class="bg-green-50 dark:bg-green-900/20 rounded-xl p-3 grid grid-cols-3 gap-2 text-center">
-        <div><div class="font-bold">${Math.round(n.calories)}</div><div class="text-gray-500">سعرة</div></div>
-        <div><div class="font-bold text-orange-600">${Math.round(n.vitaminC)}%</div><div class="text-gray-500">فيتامين سي</div></div>
-        <div><div class="font-bold">${n.fiber.toFixed(1)}g</div><div class="text-gray-500">ألياف</div></div>
-      </div>
-      <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-3 flex justify-between"><span>كربون</span><b>${carbon.toFixed(1)} كجم</b></div>
-      ${expiring.length?`<div class="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-3 text-amber-800 dark:text-amber-200">⏰ في مطبخك وسينتهي قريباً: ${expiring.map(e=>e.p.name).join("، ")}</div>`:""}
-    </div>`;
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, (character) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
   }
-}
-function openCart(){ document.getElementById("cartDrawer")?.classList.add("open"); document.getElementById("cartOverlay")?.classList.remove("hidden"); document.body.style.overflow="hidden"; }
-function closeCart(){ document.getElementById("cartDrawer")?.classList.remove("open"); document.getElementById("cartOverlay")?.classList.add("hidden"); document.body.style.overflow=""; }
 
-function openQuickView(id){
-  const p=products.find(x=>x.id===id); if(!p) return;
-  const modal=document.getElementById("quickViewModal"), content=document.getElementById("quickViewContent");
-  if(!modal||!content) return;
-  const conflicts=detectConflicts(id);
-  content.innerHTML=`<div class="grid md:grid-cols-2 gap-6">
-    <div class="rounded-2xl overflow-hidden"><img src="${p.image}" class="w-full h-72 object-cover"></div>
-    <div>
-      <h2 class="text-2xl font-extrabold mb-2">${p.name}</h2>
-      <p class="text-sm text-gray-600 dark:text-gray-300 mb-3">${p.description}</p>
-      <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-3 mb-3 text-sm">
-        <p class="font-bold mb-1">قصة المصدر</p>
-        <p class="text-gray-600 dark:text-gray-300 text-xs leading-relaxed">${p.story||""}</p>
-        <div class="flex justify-between mt-2 text-xs"><span>حصة المزارع</span><b class="text-amber-700">${p.farmerShare}%</b></div>
-        <div class="flex justify-between text-xs"><span>المسافة</span><span>${p.distanceKm} كم</span></div>
-        <button onclick="tipFarmer(${p.id})" class="mt-2 w-full bg-amber-100 text-amber-800 font-bold py-2 rounded-lg text-xs">☕ ادعم المزارع مباشرة</button>
-      </div>
-      <div class="bg-amber-50 dark:bg-amber-900/20 rounded-xl p-3 mb-3 text-sm">
-        <p class="font-bold text-amber-800">🍯 ذروة الطعم</p>
-        <p>${p.peakFlavorIn>0?`بعد ${p.peakFlavorIn} أيام (+${p.peakBoost}% تحسن متوقع)`:"في الذروة حالياً"}</p>
-      </div>
-      ${conflicts.length?`<div class="bg-orange-50 rounded-xl p-3 mb-3 text-xs text-orange-800">⚠ تعارض أسرة: ${conflicts.map(c=>c.issue).join(" • ")}</div>`:""}
-      <div class="flex items-center gap-3 mb-4">
-        <span class="text-3xl font-extrabold text-green-600">${p.price.toFixed(2)} ر.س</span>
-        <span class="text-xs text-pink-600 font-bold">DNA تطابق ${Math.round(tasteMatchScore(p))}</span>
-      </div>
-      <button onclick="addToCart(${p.id});closeQuickView()" class="w-full bg-green-600 text-white font-bold py-3.5 rounded-xl">أضف إلى السلة</button>
-    </div>
-  </div>`;
-  modal.classList.remove("hidden"); document.body.style.overflow="hidden";
-}
-function closeQuickView(){ document.getElementById("quickViewModal")?.classList.add("hidden"); document.body.style.overflow=""; }
-function tipFarmer(id){ showToast("تم توجيه دعم إضافي للمزارع"); addGreenPoints(5); }
+  function safeUrl(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    try {
+      const url = new URL(/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(raw) ? raw : `https://${raw}`);
+      return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+    } catch (error) {
+      return "";
+    }
+  }
 
-function toggleWishlist(id){ const i=wishlist.indexOf(id); if(i>-1) wishlist.splice(i,1); else wishlist.push(id); localStorage.setItem("fm_wish",JSON.stringify(wishlist)); updateWishlistUI(); renderProducts(); }
-function updateWishlistUI(){ const el=document.getElementById("wishlistCount"); if(el){el.textContent=wishlist.length; el.classList.toggle("hidden",!wishlist.length);} }
-function toggleCompare(id){ const i=compareList.indexOf(id); if(i>-1) compareList.splice(i,1); else {if(compareList.length>=3){showToast("حد أقصى 3");return;} compareList.push(id);} localStorage.setItem("fm_compare",JSON.stringify(compareList)); updateCompareUI(); renderProducts(); }
-function updateCompareUI(){ const bar=document.getElementById("compareBar"); if(bar) bar.classList.toggle("hidden",!compareList.length); const c=document.getElementById("compareCount"); if(c) c.textContent=compareList.length; }
-function openCompare(){ if(compareList.length<2){showToast("اختر منتجين");return;} const items=compareList.map(id=>products.find(p=>p.id===id)).filter(Boolean);
-  const content=document.getElementById("compareContent");
-  content.innerHTML=`<div class="overflow-x-auto"><table class="w-full text-sm"><thead><tr><th class="p-2">المعيار</th>${items.map(p=>`<th class="p-2 text-center"><img src="${p.image}" class="w-12 h-12 rounded-lg mx-auto object-cover"><div class="text-xs font-bold">${p.name}</div></th>`).join("")}</tr></thead>
-  <tbody>
-    <tr class="border-t"><td class="p-2">تطابق الطعم</td>${items.map(p=>`<td class="p-2 text-center font-bold text-pink-600">${Math.round(tasteMatchScore(p))}</td>`).join("")}</tr>
-    <tr class="border-t"><td class="p-2">حصة المزارع</td>${items.map(p=>`<td class="p-2 text-center text-amber-700 font-bold">${p.farmerShare}%</td>`).join("")}</tr>
-    <tr class="border-t"><td class="p-2">تغذية/ريال</td>${items.map(p=>`<td class="p-2 text-center text-emerald-600 font-bold">${nutritionPerRiyal(p)}</td>`).join("")}</tr>
-    <tr class="border-t"><td class="p-2"></td>${items.map(p=>`<td class="p-2 text-center"><button onclick="addToCart(${p.id});closeCompare()" class="bg-green-600 text-white text-xs px-3 py-1 rounded-lg">أضف</button></td>`).join("")}</tr>
-  </tbody></table></div>`;
-  document.getElementById("compareModal")?.classList.remove("hidden"); document.body.style.overflow="hidden";
-}
-function closeCompare(){ document.getElementById("compareModal")?.classList.add("hidden"); document.body.style.overflow=""; }
-function clearCompare(){ compareList=[]; localStorage.setItem("fm_compare","[]"); updateCompareUI(); renderProducts(); closeCompare(); }
+  function linesFrom(value) {
+    return String(value || "")
+      .split(/[\n,،]+/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
 
-function openFamilySettings(){ document.getElementById("familyModal")?.classList.remove("hidden"); }
-function saveFamily(){ const n=parseInt(document.getElementById("familyMembers")?.value)||2;
-  while(family.members.length<n) family.members.push({id:Date.now()+family.members.length, name:"فرد "+(family.members.length+1), role:"member", prefs:{sweet:5,bitter:3,crunch:5,acid:4}, restrictions:[], goals:[]});
-  family.members = family.members.slice(0,n);
-  localStorage.setItem("fm_v5_family",JSON.stringify(family)); updateFamilyBadge(); document.getElementById("familyModal")?.classList.add("hidden"); showToast("تم تحديث الأسرة"); }
-function updateFamilyBadge(){ const el=document.getElementById("familyBadge"); if(el) el.textContent=family.members?.length||2; }
-function updateGreenPointsUI(){ const el=document.getElementById("greenPoints"); if(el) el.textContent=greenPoints; }
-function addGreenPoints(pts){ greenPoints+=pts; localStorage.setItem("fm_green",greenPoints); updateGreenPointsUI(); }
+  function collectData() {
+    const values = new FormData(form);
+    const projects = Array.from(projectsList.querySelectorAll(".project-card"))
+      .map((card) => ({
+        name: card.querySelector(".project-name").value.trim(),
+        description: card.querySelector(".project-description").value.trim(),
+        link: safeUrl(card.querySelector(".project-link").value)
+      }))
+      .filter((project) => project.name || project.description || project.link);
 
-function runZeroDecision(){ runMultiObjectiveCart(); } // reuse optimizer as advanced zero-decision
-function setCondition(c){ condition=c; localStorage.setItem("fm_condition",c); showToast("تم تفعيل الوضع: "+c); }
-function toggleAssistant(){ document.getElementById("assistantPanel")?.classList.toggle("hidden"); }
-function sendAssistant(){
-  const input=document.getElementById("assistantInput"); const msg=input?.value.trim(); if(!msg) return;
-  appendAssistantMsg(msg,"user"); input.value="";
-  setTimeout(()=>appendAssistantMsg(processAssistant(msg),"bot"),400);
-}
-function appendAssistantMsg(text,type){
-  const box=document.getElementById("assistantMessages"); if(!box) return;
-  const div=document.createElement("div"); div.className=`mb-3 ${type==="user"?"text-left":"text-right"}`;
-  div.innerHTML=`<div class="inline-block max-w-[85%] px-3 py-2 rounded-2xl text-sm ${type==="user"?"bg-green-600 text-white":"bg-gray-100 dark:bg-slate-700"}">${text}</div>`;
-  box.appendChild(div); box.scrollTop=box.scrollHeight;
-}
-function processAssistant(msg){
-  const m=msg.toLowerCase();
-  if(m.includes("مطبخ")||m.includes("توأم")) return "التوأم الرقمي يعرض ما في ثلاجتك. اضغط «تأكيد توصيل تجريبي» بعد إضافة منتجات للسلة لرؤيته يتحدث.";
-  if(m.includes("أهداف")||m.includes("أوزان")) return "حرّك أوزان الصحة/الميزانية/الهدر/الاستدامة/الطعم ثم اضغط «ابنِ سلة محسّنة».";
-  if(m.includes("طعم")||m.includes("dna")) return "بصمة الطعم تتعلم من كل إضافة. المنتجات تُرتب حسب تطابقها مع ذوقك.";
-  if(m.includes("أسرة")||m.includes("تعارض")) return "عند إضافة منتج يتعارض مع تفضيلات أحد الأفراد (مثل مرارة عالية لطفل) يظهر تنبيه.";
-  return "اسأل عن: التوأم الرقمي، الأهداف المتعددة، بصمة الطعم، أو تعارضات الأسرة.";
-}
+    return {
+      name: String(values.get("name") || "").trim(),
+      jobTitle: String(values.get("jobTitle") || "").trim(),
+      location: String(values.get("location") || "").trim(),
+      bio: String(values.get("bio") || "").trim(),
+      skills: linesFrom(values.get("skills")),
+      projects,
+      email: String(values.get("email") || "").trim(),
+      phone: String(values.get("phone") || "").trim(),
+      linkedin: safeUrl(values.get("linkedin")),
+      github: safeUrl(values.get("github")),
+      website: safeUrl(values.get("website")),
+      instagram: safeUrl(values.get("instagram")),
+      logoText: String(values.get("logoText") || "").trim(),
+      portraitStyle: String(values.get("portraitStyle") || "auto"),
+      coverStyle: String(values.get("coverStyle") || "side"),
+      coverOverlay: values.get("coverOverlay") === "light" ? "light" : "dark",
+      layoutStyle: layoutStyles.includes(String(values.get("layoutStyle"))) ? String(values.get("layoutStyle")) : "minimal",
+      theme: themes[String(values.get("theme") || "violet")] || themes.violet,
+      photo: photoDataUrl,
+      photoExtension,
+      logo: logoDataUrl,
+      logoExtension
+    };
+  }
 
-function renderWhatsFresh(){
-  const el=document.getElementById("whatsFresh"); if(!el) return;
-  const fresh=products.filter(p=>p.local||p.harvest.includes("اليوم")).slice(0,4);
-  el.innerHTML=fresh.map(p=>`<div class="flex items-center gap-2 p-2 rounded-xl bg-white dark:bg-slate-800 border cursor-pointer" onclick="openQuickView(${p.id})">
-    <img src="${p.image}" class="w-10 h-10 rounded-lg object-cover"><div class="flex-1 min-w-0"><p class="font-bold text-xs truncate">${p.name}</p>
-    <p class="text-[10px] text-gray-500">👨‍🌾${p.farmerShare}% • DNA ${Math.round(tasteMatchScore(p))}</p></div>
-    <span class="text-green-600 font-bold text-xs">${p.price}</span></div>`).join("");
-}
-function selectBox(){ showToast("الاشتراك ذاتي التصحيح — يعدل نفسه أسبوعياً حسب الاستهلاك والهدر"); }
-function goToCheckout(){
-  if(!cart.length){showToast("السلة فارغة");return;}
-  closeCart(); simulateDeliveryConfirm();
-  const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
-  addGreenPoints(5);
-  setTimeout(()=>alert(`تم الطلب\\n${total.toFixed(2)} ر.س\\nتم تحديث التوأم الرقمي للمطبخ`),200);
-}
-function showToast(msg){
-  const c=document.getElementById("toastContainer"); if(!c) return;
-  const t=document.createElement("div"); t.className="toast bg-gray-900 text-white px-4 py-3 rounded-xl shadow-2xl text-sm";
-  t.innerHTML=`✓ ${msg}`; c.appendChild(t);
-  setTimeout(()=>{t.style.opacity="0";t.style.transition="all .3s";setTimeout(()=>t.remove(),300);},2800);
-}
-function toggleDark(){ document.documentElement.classList.toggle("dark"); localStorage.setItem("fm_dark",document.documentElement.classList.contains("dark")?"1":"0"); }
-function checkDark(){ if(localStorage.getItem("fm_dark")==="1") document.documentElement.classList.add("dark"); }
-function toggleMobileMenu(){ document.getElementById("mobileMenu")?.classList.toggle("hidden"); }
-function resetFilters(){ currentFilters={organic:false,local:false,lowCal:false,lowCarbon:false}; currentCategory="الكل"; searchQuery=""; renderProducts(); }
+  function setDraftStatus(message, problem) {
+    draftStatus.textContent = message;
+    draftStatus.classList.toggle("has-error", Boolean(problem));
+  }
+
+  function collectDraft() {
+    const values = {};
+    ["name", "jobTitle", "location", "bio", "skills", "email", "phone", "linkedin", "github", "website", "instagram", "logoText", "portraitStyle", "coverStyle", "coverOverlay"]
+      .forEach((name) => {
+        values[name] = form.querySelector(`[name="${name}"]`).value;
+      });
+    const projects = Array.from(projectsList.querySelectorAll(".project-card")).map((card) => ({
+      name: card.querySelector(".project-name").value,
+      description: card.querySelector(".project-description").value,
+      link: card.querySelector(".project-link").value
+    }));
+    return {
+      version: 1,
+      mode: selectedMode(),
+      stage: currentStage,
+      theme: form.querySelector('input[name="theme"]:checked').value,
+      layoutStyle: form.querySelector('input[name="layoutStyle"]:checked').value,
+      values,
+      projects,
+      photoDataUrl,
+      photoExtension,
+      logoDataUrl,
+      logoExtension
+    };
+  }
+
+  function saveDraft() {
+    draftDirty = false;
+    const draft = collectDraft();
+    try {
+      window.localStorage.setItem(draftKey, JSON.stringify(draft));
+      setDraftStatus("تم حفظ المسودة على هذا الجهاز.", false);
+    } catch (error) {
+      if (error.name === "QuotaExceededError" || error.name === "NS_ERROR_DOM_QUOTA_REACHED") {
+        const textOnlyDraft = { ...draft, photoDataUrl: "", photoExtension: "", logoDataUrl: "", logoExtension: "" };
+        try {
+          window.localStorage.setItem(draftKey, JSON.stringify(textOnlyDraft));
+          setDraftStatus("حُفظت الإجابات، لكن مساحة المتصفح لم تكفِ لحفظ الصور ضمن المسودة.", true);
+        } catch (storageError) {
+          setDraftStatus("تعذر حفظ المسودة بسبب امتلاء مساحة المتصفح.", true);
+          console.error("Draft storage quota exceeded:", storageError);
+        }
+      } else {
+        setDraftStatus("تعذر الحفظ التلقائي في هذا المتصفح.", true);
+        console.error("Draft could not be saved:", error);
+      }
+    }
+  }
+
+  function scheduleDraftSave() {
+    clearTimeout(draftTimer);
+    draftDirty = true;
+    draftTimer = setTimeout(saveDraft, 350);
+  }
+
+  function validDraftImage(dataUrl, extension, maxLength) {
+    const mimeTypes = { jpg: "image/jpeg", png: "image/png", webp: "image/webp", gif: "image/gif" };
+    const mimeType = mimeTypes[extension];
+    return typeof dataUrl === "string" && dataUrl.length <= maxLength && mimeType &&
+      dataUrl.startsWith(`data:${mimeType};base64,`);
+  }
+
+  function base64DataSize(dataUrl) {
+    const payload = dataUrl.slice(dataUrl.indexOf(",") + 1);
+    const padding = payload.endsWith("==") ? 2 : payload.endsWith("=") ? 1 : 0;
+    return Math.max(0, Math.floor(payload.length * 3 / 4) - padding);
+  }
+
+  function loadDraft() {
+    let serialized;
+    try {
+      serialized = window.localStorage.getItem(draftKey);
+    } catch (error) {
+      setDraftStatus("الحفظ التلقائي غير متاح في هذا المتصفح.", true);
+      console.error("Draft storage could not be read:", error);
+      return;
+    }
+    if (!serialized) return;
+
+    let draft;
+    try {
+      draft = JSON.parse(serialized);
+    } catch (error) {
+      setDraftStatus("تعذر استعادة المسودة المحفوظة؛ بياناتها غير صالحة.", true);
+      console.error("Saved draft is invalid JSON:", error);
+      return;
+    }
+    if (!draft || draft.version !== 1 || !draft.values || typeof draft.values !== "object") {
+      setDraftStatus("تعذر استعادة المسودة المحفوظة؛ صيغة البيانات غير مدعومة.", true);
+      return;
+    }
+
+    ["name", "jobTitle", "location", "bio", "skills", "email", "phone", "linkedin", "github", "website", "instagram", "logoText", "portraitStyle", "coverStyle", "coverOverlay"]
+      .forEach((name) => {
+      const value = draft.values[name];
+      const field = form.querySelector(`[name="${name}"]`);
+      if (field && typeof value === "string" && field.type !== "file") field.value = value;
+    });
+    if (draft.mode === "slides" || draft.mode === "multi" || draft.mode === "single") {
+      const restoredMode = draft.mode === "multi" ? "slides" : draft.mode;
+      document.querySelector(`input[name="site-mode"][value="${restoredMode}"]`).checked = true;
+      document.getElementById("single-mode-card").classList.toggle("selected", draft.mode === "single");
+      document.getElementById("multi-mode-card").classList.toggle("selected", restoredMode === "slides");
+    }
+    if (Object.prototype.hasOwnProperty.call(themes, draft.theme)) {
+      form.querySelector(`input[name="theme"][value="${draft.theme}"]`).checked = true;
+    }
+    if (layoutStyles.includes(draft.layoutStyle)) {
+      form.querySelector(`input[name="layoutStyle"][value="${draft.layoutStyle}"]`).checked = true;
+    }
+    photoDataUrl = validDraftImage(draft.photoDataUrl, draft.photoExtension, 4_300_000) ? draft.photoDataUrl : "";
+    photoExtension = photoDataUrl ? draft.photoExtension : "";
+    logoDataUrl = validDraftImage(draft.logoDataUrl, draft.logoExtension, 750_000) ? draft.logoDataUrl : "";
+    logoExtension = logoDataUrl ? draft.logoExtension : "";
+    document.getElementById("remove-photo").hidden = !photoDataUrl;
+    document.getElementById("remove-logo").hidden = !logoDataUrl;
+    if (photoDataUrl) {
+      const photoIsLarge = base64DataSize(photoDataUrl) > 500 * 1024;
+      photoStatus.classList.toggle("field-warning", photoIsLarge);
+      photoStatus.textContent = photoIsLarge
+        ? "الصورة المحفوظة كبيرة، ممكن تبطأ موقعك. يفضل صورة أقل من 500 كيلوبايت."
+        : "تم استعادة الصورة من المسودة المحفوظة.";
+    }
+    if (logoDataUrl) logoStatus.textContent = "تم استعادة الشعار من المسودة المحفوظة.";
+
+    projectsList.replaceChildren();
+    if (Array.isArray(draft.projects)) {
+      draft.projects.forEach((project) => addProject(project));
+    } else {
+      addProject();
+    }
+    currentStage = Number.isInteger(draft.stage) ? Math.min(Math.max(draft.stage, 0), stages.length - 1) : 0;
+    setDraftStatus("تم استعادة المسودة المحفوظة.", false);
+  }
+
+  function setError(message) {
+    errorMessage.textContent = message;
+    errorMessage.hidden = !message;
+  }
+
+  function validateStage(stageIndex) {
+    const fields = stages[stageIndex].querySelectorAll("input, textarea, select");
+    for (const field of fields) {
+      if (!field.checkValidity()) {
+        field.reportValidity();
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function validateAll() {
+    document.querySelectorAll('input[name="linkedin"], input[name="github"], input[name="website"], input[name="instagram"]').forEach((input) => {
+      const normalized = safeUrl(input.value);
+      if (normalized) input.value = normalized;
+    });
+    for (let index = 0; index < stages.length; index += 1) {
+      const fields = stages[index].querySelectorAll("input, textarea, select");
+      for (const field of fields) {
+        if (!field.checkValidity()) {
+          currentStage = index;
+          updateFormMode();
+          field.reportValidity();
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  function updateFormMode() {
+    const multi = selectedMode() === "slides";
+    stages.forEach((stage, index) => {
+      stage.hidden = multi && index !== currentStage;
+    });
+    progressWrap.hidden = !multi;
+    previewPageControls.hidden = !multi;
+    nextButton.hidden = !multi || currentStage === stages.length - 1;
+    backButton.hidden = !multi || currentStage === 0;
+    confirmButton.hidden = multi && currentStage !== stages.length - 1;
+    saveFolderButton.hidden = multi && currentStage !== stages.length - 1;
+    if (multi) {
+      const titles = ["التعريف بك", "الهوية والتصميم", "مهاراتك وأعمالك", "طرق التواصل"];
+      document.getElementById("step-label").textContent = `المرحلة ${["١", "٢", "٣", "٤"][currentStage]} من ٤`;
+      document.getElementById("step-title").textContent = titles[currentStage];
+      document.getElementById("progress-bar").style.width = `${((currentStage + 1) / stages.length) * 100}%`;
+    }
+    document.getElementById("download-description").textContent = multi
+      ? "ملف HTML واحد يحتوي على عرض الشرائح."
+      : "ملف HTML واحد يعمل مباشرة.";
+    document.querySelectorAll("[data-preview-page]").forEach((button) => {
+      button.setAttribute("aria-pressed", String(multi && button.dataset.previewPage === activePreviewPage));
+    });
+  }
+
+  function updateCoverOverlayVisibility() {
+    document.getElementById("cover-overlay-field").hidden = form.elements.coverStyle.value !== "background";
+  }
+
+  function updateCoverStyleAvailability() {
+    const option = form.elements.coverStyle.querySelector('option[value="background"]');
+    const unavailable = !photoDataUrl || form.elements.portraitStyle.value === "none";
+    option.disabled = unavailable;
+    document.getElementById("cover-style-hint").textContent = unavailable
+      ? "ارفع صورة أولًا وفعّل عرضها لاستخدام الخلفية الكاملة."
+      : "الخلفية الكاملة تستخدم صورتك الشخصية في الواجهة الرئيسية.";
+    if (unavailable && form.elements.coverStyle.value === "background") {
+      form.elements.coverStyle.value = "side";
+    }
+    updateCoverOverlayVisibility();
+  }
+
+  function updateProjectsCount() {
+    const count = projectsList.querySelectorAll(".project-card").length;
+    document.getElementById("projects-count").textContent = `${count} مشروع${count === 1 ? "" : "ات"} مضافة`;
+  }
+
+  function addProject(values) {
+    const fragment = projectTemplate.content.cloneNode(true);
+    const projectValues = values || {};
+    fragment.querySelector(".project-name").value = typeof projectValues.name === "string" ? projectValues.name : "";
+    fragment.querySelector(".project-description").value = typeof projectValues.description === "string" ? projectValues.description : "";
+    fragment.querySelector(".project-link").value = typeof projectValues.link === "string" ? projectValues.link : "";
+    fragment.querySelector(".remove-project").addEventListener("click", (event) => {
+      event.currentTarget.closest(".project-card").remove();
+      updateProjectsCount();
+      schedulePreview();
+      scheduleDraftSave();
+    });
+    fragment.querySelectorAll("input, textarea").forEach((input) => {
+      input.addEventListener("input", () => {
+        schedulePreview();
+        scheduleDraftSave();
+      });
+    });
+    projectsList.appendChild(fragment);
+    updateProjectsCount();
+  }
+
+  function socialLinks(data) {
+    const links = [
+      ["LinkedIn", data.linkedin],
+      ["GitHub", data.github],
+      ["الموقع", data.website],
+      ["Instagram", data.instagram]
+    ].filter(([, url]) => url);
+    return links.map(([label, url]) =>
+      `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a>`
+    ).join("");
+  }
+
+  function skillTags(skills) {
+    if (!skills.length) return `<p class="empty-note">أضف مهاراتك من صفحة المولّد.</p>`;
+    return `<ul class="skill-list">${skills.map((skill) => `<li>${escapeHtml(skill)}</li>`).join("")}</ul>`;
+  }
+
+  function projectCards(projects) {
+    if (!projects.length) return `<p class="empty-note">هنا هتظهر مشاريعك لما تضيفها.</p>`;
+    return projects.map((project) => `
+      <article class="project">
+        <div class="project-symbol" aria-hidden="true">✦</div>
+        <h3>${escapeHtml(project.name || "مشروع")}</h3>
+        ${project.description ? `<p>${escapeHtml(project.description)}</p>` : ""}
+        ${project.link ? `<a class="project-link" href="${escapeHtml(project.link)}" target="_blank" rel="noopener noreferrer">شاهد المشروع <span aria-hidden="true">↗</span></a>` : ""}
+      </article>`).join("");
+  }
+
+  function siteStyles(theme) {
+    return `
+      :root{--bg:${theme.bg};--ink:${theme.text};--accent:${theme.accent};--accent-text:${theme.accentText};--muted:${theme.muted};--line:${theme.line};--paper:${theme.surface};--wash:${theme.bg};--section-space:53px;--card-radius:13px;--button-radius:8px;--site-font:"Tahoma","Segoe UI",Arial,sans-serif}
+      *{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:clip}body{margin:0;overflow-x:clip;background:var(--wash);color:var(--ink);font-family:var(--site-font);line-height:1.75}
+      body.layout-minimal{--section-space:66px;--card-radius:4px;--button-radius:4px}
+      body.layout-luxury{--section-space:68px;--card-radius:3px;--button-radius:3px;--site-font:"Georgia","Times New Roman","Tahoma",serif}
+      body.layout-vibrant{--section-space:43px;--card-radius:18px;--button-radius:999px}
+      a{color:inherit}.site-header{width:min(1080px,calc(100% - 44px));min-height:82px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid var(--line)}
+      .site-logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}.logo-mark{width:37px;height:37px;display:grid;place-items:center;overflow:hidden;border-radius:12px;background:var(--accent);color:var(--accent-text);font-size:19px}.site-logo-image{width:100%;height:100%;object-fit:cover}
+      .site-nav{display:flex;align-items:center;gap:23px}.site-nav a{text-decoration:none;color:var(--muted);font-size:13px}.site-nav a:hover,.site-nav a[aria-current=page]{color:var(--accent)}
+      main{width:min(1080px,calc(100% - 44px));min-height:65vh;margin:auto}.hero{min-height:390px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:45px;padding:58px 0}
+      .hero-background{position:relative;isolation:isolate;width:100vw;max-width:100vw;min-height:100vh;display:flex;align-items:center;overflow:hidden;margin-inline:calc((100% - 100vw)/2);padding:75px max(22px,calc((100vw - 1080px)/2));color:var(--hero-text);background:var(--wash)}
+      .hero-background:before{content:"";position:absolute;z-index:-1;inset:0;background:var(--hero-overlay)}
+      .hero-background-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+      .hero-content{width:min(1080px,100%);margin:auto}.hero-background .eyebrow,.hero-background h1 span{color:var(--hero-accent,var(--accent))}
+      .hero-overlay-dark{--hero-overlay:rgba(0,0,0,.5);--hero-text:#fff;--hero-accent:#fff}.hero-overlay-light{--hero-overlay:rgba(255,255,255,.3);--hero-text:#202235;--hero-accent:#202235}
+      .hero-background .hero-copy{color:var(--hero-text);opacity:.9}.hero-background .button.outline{border-color:currentColor;background:transparent;color:var(--hero-text)}
+      .eyebrow{margin:0 0 10px;color:var(--accent);font-size:13px;font-weight:700}.hero h1{max-width:680px;margin:0;font-size:clamp(34px,6vw,63px);line-height:1.28;letter-spacing:-.04em}
+      .hero h1 span{color:var(--accent)}.hero-copy{max-width:650px;margin:17px 0 0;color:var(--muted);font-size:16px;line-height:2}.hero-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:24px}
+      .button{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0 19px;border:1px solid var(--accent);border-radius:var(--button-radius);background:var(--accent);color:var(--accent-text);text-decoration:none;font-size:13px;font-weight:600}
+      .button.outline{background:var(--paper);color:var(--accent)}.portrait{width:210px;height:250px;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line);border-radius:48% 48% 20px 20px;background:var(--paper);color:var(--accent);font-size:76px}
+      .portrait img{width:100%;height:100%;object-fit:cover}.section{padding:var(--section-space) 0;border-top:1px solid var(--line)}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+      .section-heading h2{margin:0;font-size:29px;letter-spacing:-.025em}.section-heading p{margin:4px 0 0;color:var(--muted);font-size:13px}
+      .about-copy{max-width:800px;color:var(--muted);font-size:16px;line-height:2.1;white-space:pre-line}.skill-list{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
+      .skill-list li{padding:7px 13px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--paper);color:var(--ink);font-size:12px}
+      .project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.project{min-height:170px;padding:21px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--paper)}
+      .layout-minimal .project{border-color:transparent;border-bottom-color:var(--line);background:transparent}
+      .layout-luxury .project{box-shadow:0 12px 30px rgba(0,0,0,.12)}
+      .layout-vibrant .project{border-width:2px;background:var(--paper)}
+      .project-symbol{width:33px;height:33px;display:grid;place-items:center;border-radius:var(--card-radius);background:color-mix(in srgb,var(--accent) 12%,var(--paper));color:var(--accent)}
+      .project h3{margin:13px 0 4px;font-size:17px}.project p{margin:0;color:var(--muted);font-size:13px;line-height:1.9;white-space:pre-line}
+      .project-link{display:inline-block;margin-top:12px;color:var(--accent);font-size:12px;font-weight:600;text-decoration:none}
+      .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.contact-item{padding:16px;border:1px solid var(--line);border-radius:var(--card-radius);background:var(--paper)}.contact-item small{display:block;color:var(--muted);font-size:11px}.contact-item a,.contact-item strong{display:block;margin-top:3px;color:var(--ink);font-size:14px;text-decoration:none;overflow-wrap:anywhere}
+      .social-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.social-links a{padding:8px 13px;border:1px solid var(--line);border-radius:var(--button-radius);color:var(--accent);font-size:12px;text-decoration:none}
+      .empty-note{color:var(--muted);font-size:13px}.site-footer{width:min(1080px,calc(100% - 44px));margin:auto;padding:21px 0;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
+      @media(max-width:650px){.site-header{min-height:72px;flex-wrap:wrap;padding:13px 0}.site-nav{width:100%;justify-content:space-between;gap:8px}.site-nav a{font-size:11px}.hero{min-height:auto;grid-template-columns:1fr;padding:44px 0}.hero-background{min-height:100vh;padding:48px 22px}.portrait{width:145px;height:165px;grid-row:1}.hero h1{font-size:39px}.hero-copy{font-size:14px}.section{padding:39px 0}.section-heading h2{font-size:25px}.project-grid,.contact-grid{grid-template-columns:1fr}.site-footer,main{width:calc(100% - 32px)}.site-header{width:calc(100% - 32px)}}
+    `;
+  }
+
+  function renderSitePage(data, pageKey, options) {
+    const config = options || {};
+    const single = config.single === true;
+    const preview = config.preview === true;
+    const css = siteStyles(data.theme);
+    const imageSrc = data.portraitStyle === "auto" ? (config.imageSrc || data.photo) : "";
+    const useCoverBackground = data.coverStyle === "background" && Boolean(imageSrc);
+    const logoImageSrc = config.logoSrc || data.logo;
+    const route = single
+      ? { home: "#top", about: "#about", projects: "#projects", contact: "#contact" }
+      : { home: "index.html", about: "about.html", projects: "projects.html", contact: "contact.html" };
+    const pageLink = (page) => preview && !single ? "#" : route[page];
+    const navItems = [["home", "الرئيسية"], ["about", "عني"], ["projects", "أعمالي"], ["contact", "تواصل"]];
+    const nav = navItems.map(([key, label]) => {
+      if (single || (preview && !single)) return `<a href="${pageLink(key)}">${label}</a>`;
+      return `<a href="${route[key]}"${key === pageKey ? ' aria-current="page"' : ""}>${label}</a>`;
+    }).join("");
+    const logo = logoImageSrc
+      ? `<img class="site-logo-image" src="${escapeHtml(logoImageSrc)}" alt="">`
+      : escapeHtml(data.logoText || Array.from(data.name || "م")[0]);
+    const showPortrait = data.portraitStyle !== "none" && !useCoverBackground;
+    const portrait = !showPortrait
+      ? ""
+      : imageSrc && data.portraitStyle === "auto"
+      ? `<div class="portrait"><img src="${escapeHtml(imageSrc)}" alt="صورة ${escapeHtml(data.name)}"></div>`
+      : `<div class="portrait" aria-hidden="true">${escapeHtml(Array.from(data.name || "م")[0])}</div>`;
+    const intro = `<p class="eyebrow">${escapeHtml(data.jobTitle || "ملفي الشخصي")}${data.location ? ` · ${escapeHtml(data.location)}` : ""}</p>
+      <h1>أهلاً، أنا <span>${escapeHtml(data.name || "اسمك")}</span></h1>
+      <p class="hero-copy">${escapeHtml(data.bio || "أضف نبذتك الشخصية من المولّد لتظهر هنا.")}</p>`;
+    const heroSection = (id, actions, allowBackground) => {
+      const hasBackground = allowBackground && useCoverBackground;
+      const backgroundClass = data.coverOverlay === "light" ? "hero-overlay-light" : "hero-overlay-dark";
+      const image = hasBackground ? `<img class="hero-background-image" src="${escapeHtml(imageSrc)}" alt="">` : "";
+      const heroClass = hasBackground ? `hero hero-background ${backgroundClass}` : "hero";
+      return `<section class="${heroClass}"${id ? ` id="${id}"` : ""}>${image}<div class="${hasBackground ? "hero-content" : ""}">${intro}${actions}</div>${hasBackground ? "" : portrait}</section>`;
+    };
+    const aboutSection = `<section class="section" id="about"><div class="section-heading"><div><p class="eyebrow">قصتي</p><h2>نبذة عني</h2></div></div><p class="about-copy">${escapeHtml(data.bio || "أضف نبذتك الشخصية من المولّد لتظهر هنا.")}</p>
+      <div class="section-heading" style="margin-top:30px"><div><p class="eyebrow">ما أتميز به</p><h2>مهاراتي</h2></div></div>${skillTags(data.skills)}</section>`;
+    const skillsSection = `<section class="section"><div class="section-heading"><div><p class="eyebrow">ما أتميز به</p><h2>مهاراتي</h2></div></div>${skillTags(data.skills)}</section>`;
+    const projectsSection = `<section class="section" id="projects"><div class="section-heading"><div><p class="eyebrow">نماذج من شغلي</p><h2>مشاريعي</h2><p>مجموعة من المشاريع اللي اشتغلت عليها.</p></div></div><div class="project-grid">${projectCards(data.projects)}</div></section>`;
+    const contactItems = [];
+    if (data.email) contactItems.push(`<div class="contact-item"><small>البريد الإلكتروني</small><a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a></div>`);
+    if (data.phone) {
+      const phoneHref = data.phone.replace(/[^\d+]/g, "");
+      contactItems.push(`<div class="contact-item"><small>رقم الهاتف</small><a href="tel:${escapeHtml(phoneHref)}">${escapeHtml(data.phone)}</a></div>`);
+    }
+    if (data.location) contactItems.push(`<div class="contact-item"><small>الموقع</small><strong>${escapeHtml(data.location)}</strong></div>`);
+    const contactsSection = `<section class="section" id="contact"><div class="section-heading"><div><p class="eyebrow">خلّينا نتكلم</p><h2>تواصل معي</h2><p>حابب تشتغل معايا أو عندك سؤال؟ يسعدني أسمع منك.</p></div></div>
+      ${contactItems.length ? `<div class="contact-grid">${contactItems.join("")}</div>` : `<p class="empty-note">أضف بريدك أو رقم هاتفك من المولّد لعرض بيانات التواصل هنا.</p>`}
+      ${socialLinks(data) ? `<div class="social-links">${socialLinks(data)}</div>` : ""}</section>`;
+    let content;
+    if (single) {
+      content = `${heroSection("top", '<div class="hero-actions"><a class="button" href="#projects">شاهد أعمالي</a><a class="button outline" href="#contact">تواصل معي</a></div>', true)}
+        ${aboutSection}${projectsSection}${contactsSection}`;
+    } else if (pageKey === "about") {
+      content = `${heroSection("", "", false)}${aboutSection}`;
+    } else if (pageKey === "projects") {
+      content = `<section class="section"><div class="section-heading"><div><p class="eyebrow">${escapeHtml(data.jobTitle)}</p><h2>مشاريعي</h2><p>مجموعة من المشاريع اللي اشتغلت عليها.</p></div></div><div class="project-grid">${projectCards(data.projects)}</div></section>`;
+    } else if (pageKey === "contact") {
+      content = contactsSection;
+    } else {
+      const featured = data.projects.slice(0, 2);
+      content = `${heroSection("top", `<div class="hero-actions"><a class="button" href="${pageLink("projects")}">شاهد أعمالي</a><a class="button outline" href="${pageLink("contact")}">تواصل معي</a></div>`, true)}
+        ${skillsSection}<section class="section"><div class="section-heading"><div><p class="eyebrow">نماذج من شغلي</p><h2>أعمال مختارة</h2></div><a class="project-link" href="${pageLink("projects")}">كل المشاريع ←</a></div><div class="project-grid">${projectCards(featured)}</div></section>`;
+    }
+    const styleTag = config.externalStyles ? `<link rel="stylesheet" href="styles.css">` : `<style>${css}</style>`;
+    const pageTitle = `${pageKey === "home" ? escapeHtml(data.name) : ({ about: "عني", projects: "أعمالي", contact: "تواصل" }[pageKey] || escapeHtml(data.name))} — ${escapeHtml(data.jobTitle || "موقعي الشخصي")}`;
+    return `<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="${escapeHtml(data.bio || `الموقع الشخصي لـ ${data.name}`)}">
+  <title>${pageTitle}</title>
+  ${styleTag}
+</head>
+<body class="layout-${data.layoutStyle}">
+  <header class="site-header"><a class="site-logo" href="${pageLink("home")}"><span class="logo-mark" aria-hidden="true">${logo}</span><span>${escapeHtml(data.name || "موقعي")}</span></a><nav class="site-nav" aria-label="التنقل الرئيسي">${nav}</nav></header>
+  <main>${content}</main>
+  <footer class="site-footer">© ${new Date().getFullYear()} ${escapeHtml(data.name || "")} · صُنع بكل شغف.</footer>
+</body>
+</html>`;
+  }
+
+  function updatePreview() {
+    const data = collectData();
+    const single = selectedMode() === "single";
+    const markup = renderSitePage(data, single ? "home" : activePreviewPage, { single, preview: true });
+    previewFrame.classList.add("loading");
+    previewFrame.srcdoc = markup;
+    requestAnimationFrame(() => setTimeout(() => previewFrame.classList.remove("loading"), 200));
+  }
+
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(updatePreview, 180);
+  }
+
+  function base64ToBytes(dataUrl) {
+    const encoded = dataUrl.split(",")[1] || "";
+    const binary = atob(encoded);
+    const bytes = new Uint8Array(binary.length);
+    for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+    return bytes;
+  }
+
+  function crc32(bytes) {
+    let crc = 0xffffffff;
+    for (let index = 0; index < bytes.length; index += 1) {
+      crc ^= bytes[index];
+      for (let bit = 0; bit < 8; bit += 1) {
+        crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+      }
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  }
+
+  function concatenate(chunks) {
+    const length = chunks.reduce((total, chunk) => total + chunk.length, 0);
+    const output = new Uint8Array(length);
+    let offset = 0;
+    chunks.forEach((chunk) => {
+      output.set(chunk, offset);
+      offset += chunk.length;
+    });
+    return output;
+  }
+
+  function zipFiles(files) {
+    const encoder = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let localOffset = 0;
+    const now = new Date();
+    const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2);
+    const dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+
+    files.forEach((file) => {
+      const nameBytes = encoder.encode(file.name);
+      const data = typeof file.content === "string" ? encoder.encode(file.content) : file.content;
+      const checksum = crc32(data);
+      const localHeader = new Uint8Array(30 + nameBytes.length);
+      const localView = new DataView(localHeader.buffer);
+      localView.setUint32(0, 0x04034b50, true);
+      localView.setUint16(4, 20, true);
+      localView.setUint16(6, 0x0800, true);
+      localView.setUint16(8, 0, true);
+      localView.setUint16(10, dosTime, true);
+      localView.setUint16(12, dosDate, true);
+      localView.setUint32(14, checksum, true);
+      localView.setUint32(18, data.length, true);
+      localView.setUint32(22, data.length, true);
+      localView.setUint16(26, nameBytes.length, true);
+      localHeader.set(nameBytes, 30);
+      localParts.push(localHeader, data);
+
+      const centralHeader = new Uint8Array(46 + nameBytes.length);
+      const centralView = new DataView(centralHeader.buffer);
+      centralView.setUint32(0, 0x02014b50, true);
+      centralView.setUint16(4, 20, true);
+      centralView.setUint16(6, 20, true);
+      centralView.setUint16(8, 0x0800, true);
+      centralView.setUint16(10, 0, true);
+      centralView.setUint16(12, dosTime, true);
+      centralView.setUint16(14, dosDate, true);
+      centralView.setUint32(16, checksum, true);
+      centralView.setUint32(20, data.length, true);
+      centralView.setUint32(24, data.length, true);
+      centralView.setUint16(28, nameBytes.length, true);
+      centralView.setUint32(42, localOffset, true);
+      centralHeader.set(nameBytes, 46);
+      centralParts.push(centralHeader);
+      localOffset += localHeader.length + data.length;
+    });
+
+    const centralDirectory = concatenate(centralParts);
+    const end = new Uint8Array(22);
+    const endView = new DataView(end.buffer);
+    endView.setUint32(0, 0x06054b50, true);
+    endView.setUint16(8, files.length, true);
+    endView.setUint16(10, files.length, true);
+    endView.setUint32(12, centralDirectory.length, true);
+    endView.setUint32(16, localOffset, true);
+    return concatenate([...localParts, centralDirectory, end]);
+  }
+
+  function downloadBlob(blob, filename) {
+    const objectUrl = URL.createObjectURL(blob);
+    const anchor = document.createElement("a");
+    anchor.href = objectUrl;
+    anchor.download = filename;
+    anchor.style.display = "none";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+  }
+
+  function buildSinglePageFile(data) {
+    return {
+      name: "my-portfolio.html",
+      content: renderSitePage(data, "home", { single: true })
+    };
+  }
+
+  function buildSlidesFile(data) {
+    const html = renderSitePage(data, "home", { single: true });
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    const main = parsed.querySelector("main");
+    const sections = Array.from(main.children).filter((element) => element.tagName === "SECTION");
+    const slides = sections.map((section, index) => `<section class="slide${index === 0 ? " active" : ""}" data-slide="${index}" aria-hidden="${index !== 0}">${section.innerHTML}</section>`).join("");
+    const controls = `<nav class="slides-controls" aria-label="التنقل بين الشرائح"><button class="slide-btn" type="button" data-prev>السابق</button><span data-count>1/${sections.length}</span><button class="slide-btn" type="button" data-next>التالي</button></nav>`;
+    const script = `<script>(()=>{const slides=[...document.querySelectorAll('.slide')];let i=0;function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.setAttribute('aria-hidden',String(k!==i))});document.querySelector('[data-count]').textContent=(i+1)+'/'+slides.length;document.querySelector('[data-prev]').disabled=i===0;document.querySelector('[data-next]').disabled=i===slides.length-1}document.querySelector('[data-prev]').onclick=()=>show(i-1);document.querySelector('[data-next]').onclick=()=>show(i+1);document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(i-1);if(e.key==='ArrowLeft')show(i+1)});show(0)})()</script>`;
+    return { name: "my-portfolio-slides.html", content: html.replace(main.outerHTML, `<main class="slides-app">${slides}${controls}</main>`).replace("</body>", `<style>.slides-app{position:relative;min-height:80vh;display:flex;flex-direction:column}.slide{display:none;flex:1}.slide.active{display:block;animation:slideIn .3s ease}@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.slides-controls{display:flex;align-items:center;justify-content:center;gap:20px;padding:18px 0}.slide-btn{padding:10px 20px;border:0;border-radius:8px;background:var(--accent);color:var(--accent-text)}.slide-btn:disabled{opacity:.4}</style>${script}</body>`) };
+  }
+
+  function buildMultiPageFiles(data) {
+    const pages = [
+      ["index.html", "home"],
+      ["about.html", "about"],
+      ["projects.html", "projects"],
+      ["contact.html", "contact"]
+    ];
+    const files = pages.map(([name, pageKey]) => ({
+      name,
+      content: renderSitePage(data, pageKey, {
+        externalStyles: true,
+        imageSrc: data.portraitStyle === "auto" && data.photo ? `assets/profile.${data.photoExtension}` : "",
+        logoSrc: data.logo ? `assets/logo.${data.logoExtension}` : ""
+      })
+    }));
+    files.push({ name: "styles.css", content: siteStyles(data.theme) });
+    files.push({
+      name: "README.txt",
+      content: "موقعك الشخصي جاهز!\r\n\r\nللمعاينة: افتح index.html في المتصفح.\r\nللنشر: ارفع كل الملفات والمجلدات كما هي إلى الاستضافة، مع الحفاظ على مجلد assets إن وُجد.\r\n"
+    });
+    if (data.portraitStyle === "auto" && data.photo) {
+      files.push({ name: `assets/profile.${data.photoExtension}`, content: base64ToBytes(data.photo) });
+    }
+    if (data.logo) files.push({ name: `assets/logo.${data.logoExtension}`, content: base64ToBytes(data.logo) });
+    return files;
+  }
+
+  function downloadSite(data, mode) {
+    if (mode === "slides") {
+      const file = buildSlidesFile(data);
+      downloadBlob(new Blob([file.content], { type: "text/html;charset=utf-8" }), file.name);
+      return;
+    }
+    const file = buildSinglePageFile(data);
+    downloadBlob(new Blob([file.content], { type: "text/html;charset=utf-8" }), file.name);
+  }
+
+  async function saveFilesToFolder(directoryHandle, files) {
+    for (const file of files) {
+      const segments = file.name.split("/");
+      const fileName = segments.pop();
+      let directory = directoryHandle;
+      for (const segment of segments) {
+        directory = await directory.getDirectoryHandle(segment, { create: true });
+      }
+      const handle = await directory.getFileHandle(fileName, { create: true });
+      const writable = await handle.createWritable();
+      try {
+        await writable.write(file.content);
+        await writable.close();
+      } catch (error) {
+        if (typeof writable.abort === "function") await writable.abort();
+        throw error;
+      }
+    }
+  }
+
+  function setOperationStatus(message, problem) {
+    operationStatus.textContent = message;
+    operationStatus.hidden = !message;
+    operationStatus.classList.toggle("has-error", Boolean(problem));
+  }
+
+  function setGenerating(busy, label, activeButton) {
+    isGenerating = busy;
+    confirmButton.disabled = busy;
+    saveFolderButton.disabled = busy;
+    confirmButton.setAttribute("aria-busy", String(busy));
+    saveFolderButton.setAttribute("aria-busy", String(busy));
+    confirmButton.querySelector(".button-label").textContent = busy && activeButton === confirmButton ? label : "إنشاء وتنزيل";
+    saveFolderButton.querySelector(".button-label").textContent = busy && activeButton === saveFolderButton ? label : "حفظ في مجلد";
+    confirmButton.querySelector(".button-spinner").hidden = !busy || activeButton !== confirmButton;
+    saveFolderButton.querySelector(".button-spinner").hidden = !busy || activeButton !== saveFolderButton;
+  }
+
+  function waitForPaint() {
+    return new Promise((resolve) => {
+      let completed = false;
+      const finish = () => {
+        if (completed) return;
+        completed = true;
+        clearTimeout(fallbackTimer);
+        resolve();
+      };
+      const fallbackTimer = setTimeout(finish, 100);
+      requestAnimationFrame(finish);
+    });
+  }
+
+  function openFullPreview() {
+    const data = collectData();
+    const html = selectedMode() === "slides" ? buildSlidesFile(data).content : renderSitePage(data, "home", { single: true });
+    const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+    currentPreviewUrl = url;
+    previewTabUrls.push(url);
+    const previewTab = window.open(url, "_blank");
+    if (!previewTab) {
+      URL.revokeObjectURL(url);
+      previewTabUrls.pop();
+      currentPreviewUrl = "";
+      setOperationStatus("المتصفح منع فتح التبويب. اسمح بالنوافذ المنبثقة لهذا الملف وحاول مرة أخرى.", true);
+      return;
+    }
+    previewTab.opener = null;
+    setOperationStatus("فُتحت المعاينة الكاملة في تبويب جديد.", false);
+  }
+
+  document.querySelectorAll('input[name="site-mode"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      document.getElementById("single-mode-card").classList.toggle("selected", input.value === "single" && input.checked);
+      document.getElementById("multi-mode-card").classList.toggle("selected", input.value === "slides" && input.checked);
+      currentStage = 0;
+      activePreviewPage = "home";
+      setError("");
+      updateFormMode();
+      schedulePreview();
+      scheduleDraftSave();
+    });
+  });
+
+  nextButton.addEventListener("click", () => {
+    if (!validateStage(currentStage)) return;
+    currentStage = Math.min(stages.length - 1, currentStage + 1);
+    setError("");
+    updateFormMode();
+    scheduleDraftSave();
+  });
+  backButton.addEventListener("click", () => {
+    currentStage = Math.max(0, currentStage - 1);
+    setError("");
+    updateFormMode();
+    scheduleDraftSave();
+  });
+
+  document.getElementById("add-project").addEventListener("click", () => {
+    addProject();
+    schedulePreview();
+    scheduleDraftSave();
+  });
+  document.getElementById("clear-button").addEventListener("click", () => {
+    if (!window.confirm("هل أنت متأكد؟ هتفقد كل البيانات والمسودة المحفوظة.")) return;
+    if ((photoDataUrl || logoDataUrl) && !window.confirm("الصورة/الشعار هيتحذفوا، متأكد؟")) return;
+    clearTimeout(draftTimer);
+    draftDirty = false;
+    form.reset();
+    projectsList.replaceChildren();
+    addProject();
+    photoDataUrl = "";
+    photoExtension = "";
+    logoDataUrl = "";
+    logoExtension = "";
+    photoStatus.textContent = "";
+    logoStatus.textContent = "";
+    photoStatus.classList.remove("field-warning");
+    photoInput.value = "";
+    logoInput.value = "";
+    document.getElementById("remove-photo").hidden = true;
+    document.getElementById("remove-logo").hidden = true;
+    updateCoverOverlayVisibility();
+    updateCoverStyleAvailability();
+    updateProjectsCount();
+    document.querySelector('input[name="site-mode"][value="single"]').checked = true;
+    document.getElementById("single-mode-card").classList.add("selected");
+    document.getElementById("multi-mode-card").classList.remove("selected");
+    currentStage = 0;
+    activePreviewPage = "home";
+    setError("");
+    setOperationStatus("", false);
+    updateFormMode();
+    updatePreview();
+    try {
+      window.localStorage.removeItem(draftKey);
+      setDraftStatus("تم مسح المسودة.", false);
+    } catch (error) {
+      setDraftStatus("تم مسح الإجابات من الشاشة، لكن تعذر حذف المسودة المحفوظة.", true);
+      console.error("Saved draft could not be removed:", error);
+    }
+  });
+
+  function loadImageFile(input, status, maxBytes, onLoaded, warningThreshold) {
+    const file = input.files && input.files[0];
+    if (!file) {
+      return;
+    }
+    const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
+    if (!extensions[file.type] || file.size > maxBytes) {
+      input.value = "";
+      status.textContent = `اختار صورة PNG أو JPG أو WEBP أو GIF، وحجمها لا يزيد عن ${maxBytes === 3 * 1024 * 1024 ? "3 ميجابايت" : "500 كيلوبايت"}.`;
+      status.classList.add("field-warning");
+      return;
+    }
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      if (typeof reader.result !== "string") {
+        status.textContent = "تعذرت قراءة الصورة. جرّب ملفًا آخر.";
+        status.classList.add("field-warning");
+        return;
+      }
+      onLoaded(reader.result, extensions[file.type]);
+      updateCoverStyleAvailability();
+      status.classList.toggle("field-warning", Boolean(warningThreshold && file.size > warningThreshold));
+      status.textContent = warningThreshold && file.size > warningThreshold
+        ? `الصورة كبيرة (${Math.round(file.size / 1024)} كيلوبايت)، ممكن تبطأ موقعك. يفضل صورة أقل من 500 كيلوبايت.`
+        : `تم اختيار الصورة: ${file.name}`;
+      schedulePreview();
+      scheduleDraftSave();
+    });
+    reader.addEventListener("error", () => {
+      status.textContent = "تعذرت قراءة الصورة. جرّب ملفًا آخر.";
+      status.classList.add("field-warning");
+    });
+    reader.readAsDataURL(file);
+  }
+
+  photoInput.addEventListener("change", () => {
+    loadImageFile(photoInput, photoStatus, 3 * 1024 * 1024, (dataUrl, extension) => {
+      photoDataUrl = dataUrl;
+      photoExtension = extension;
+      document.getElementById("remove-photo").hidden = false;
+    }, 500 * 1024);
+  });
+  logoInput.addEventListener("change", () => {
+    loadImageFile(logoInput, logoStatus, 500 * 1024, (dataUrl, extension) => {
+      logoDataUrl = dataUrl;
+      logoExtension = extension;
+      document.getElementById("remove-logo").hidden = false;
+    });
+  });
+  document.getElementById("remove-photo").addEventListener("click", () => {
+    photoInput.value = "";
+    photoDataUrl = "";
+    photoExtension = "";
+    photoStatus.textContent = "";
+    photoStatus.classList.remove("field-warning");
+    document.getElementById("remove-photo").hidden = true;
+    updateCoverStyleAvailability();
+    schedulePreview();
+    scheduleDraftSave();
+  });
+  document.getElementById("remove-logo").addEventListener("click", () => {
+    logoInput.value = "";
+    logoDataUrl = "";
+    logoExtension = "";
+    logoStatus.textContent = "";
+    document.getElementById("remove-logo").hidden = true;
+    schedulePreview();
+    scheduleDraftSave();
+  });
+
+  form.addEventListener("input", (event) => {
+    if (event.target.name === "site-mode") return;
+    setError("");
+    schedulePreview();
+    scheduleDraftSave();
+  });
+  form.addEventListener("change", () => {
+    updateCoverStyleAvailability();
+    schedulePreview();
+    scheduleDraftSave();
+  });
+
+  confirmButton.addEventListener("click", async () => {
+    if (isGenerating) return;
+    if (!validateAll()) return;
+    const data = collectData();
+    const mode = selectedMode();
+    if (data.photo && base64DataSize(data.photo) > 500 * 1024 && !window.confirm("الصورة كبيرة، هل تريد المتابعة؟")) return;
+    if (!data.name || !data.jobTitle || !data.bio) {
+      setError("من فضلك اكتب اسمك ومسمّاك الوظيفي ونبذة عنك قبل إنشاء الموقع.");
+      return;
+    }
+    setError("");
+    setGenerating(true, "جاري الإنشاء...", confirmButton);
+    try {
+      await waitForPaint();
+      downloadSite(data, mode);
+      setOperationStatus(mode === "slides" ? "تم تجهيز ملف Slides للتنزيل." : "تم تجهيز ملف HTML للتنزيل.", false);
+    } catch (error) {
+      setOperationStatus("تعذر إنشاء الملف. راجع حجم الصور وحاول مرة أخرى.", true);
+      console.error("Portfolio export failed:", error);
+    } finally {
+      setGenerating(false);
+    }
+  });
+
+  saveFolderButton.addEventListener("click", async () => {
+    if (isGenerating) return;
+    if (!validateAll()) return;
+    const data = collectData();
+    const mode = selectedMode();
+    if (data.photo && base64DataSize(data.photo) > 500 * 1024 && !window.confirm("الصورة كبيرة، هل تريد المتابعة؟")) return;
+    if (!data.name || !data.jobTitle || !data.bio) {
+      setError("من فضلك اكتب اسمك ومسمّاك الوظيفي ونبذة عنك قبل إنشاء الموقع.");
+      return;
+    }
+    setError("");
+    setGenerating(true, "جاري الحفظ...", saveFolderButton);
+    try {
+      const pickerAvailable = window.isSecureContext && typeof window.showDirectoryPicker === "function";
+      let pickerPromise = null;
+      let useDownloadFallback = !pickerAvailable;
+      if (pickerAvailable) {
+        try {
+          pickerPromise = window.showDirectoryPicker({ mode: "readwrite" });
+        } catch (error) {
+          if (error.name === "SecurityError") useDownloadFallback = true;
+          else throw error;
+        }
+      }
+      await waitForPaint();
+
+      let directoryHandle = null;
+      if (pickerPromise) {
+        try {
+          directoryHandle = await pickerPromise;
+        } catch (error) {
+          if (error.name === "AbortError") {
+            setOperationStatus("تم إلغاء اختيار المجلد، ولم يتم حفظ أي ملفات.", false);
+            return;
+          }
+          if (error.name === "SecurityError") useDownloadFallback = true;
+          else throw error;
+        }
+      }
+      if (directoryHandle) {
+        const files = mode === "slides" ? [buildSlidesFile(data)] : [buildSinglePageFile(data)];
+        await saveFilesToFolder(directoryHandle, files);
+        setOperationStatus("تم حفظ ملفات موقعك في المجلد الذي اخترته.", false);
+      } else if (useDownloadFallback) {
+        downloadSite(data, mode);
+        setOperationStatus("اختيار المجلد غير متاح في هذا المتصفح أو السياق؛ تم تنزيل الملف بالطريقة العادية.", false);
+      } else {
+        setOperationStatus("لم يتم اختيار مجلد لحفظ الملفات.", true);
+      }
+    } catch (error) {
+      setOperationStatus("تعذر حفظ الملفات في المجلد. قد تكون بعض الملفات حُفظت قبل حدوث الخطأ.", true);
+      console.error("Folder export failed:", error);
+    } finally {
+      setGenerating(false);
+    }
+  });
+
+  document.querySelectorAll("[data-preview-page]").forEach((button) => {
+    button.addEventListener("click", () => {
+      activePreviewPage = button.dataset.previewPage;
+      updateFormMode();
+      updatePreview();
+    });
+  });
+  openPreviewButton.addEventListener("click", openFullPreview);
+
+  document.getElementById("random-theme").addEventListener("click", () => {
+    const choices = Array.from(document.querySelectorAll('input[name="theme"]'));
+    const available = choices.filter((item) => !item.checked);
+    (available[Math.floor(Math.random() * available.length)] || choices[0]).checked = true;
+    schedulePreview();
+    scheduleDraftSave();
+  });
+  document.getElementById("copy-preview-button").addEventListener("click", async () => {
+    try {
+      if (!currentPreviewUrl) {
+        const data = collectData();
+        const markup = selectedMode() === "slides" ? buildSlidesFile(data).content : renderSitePage(data, "home", { single: true });
+        currentPreviewUrl = URL.createObjectURL(new Blob([markup], { type: "text/html;charset=utf-8" }));
+        previewTabUrls.push(currentPreviewUrl);
+      }
+      await navigator.clipboard.writeText(currentPreviewUrl);
+      setOperationStatus("تم نسخ رابط المعاينة.", false);
+    } catch (error) {
+      setOperationStatus("تعذر نسخ الرابط. قد لا يدعم المتصفح الحافظة هنا.", true);
+    }
+  });
+
+  document.querySelectorAll('input[name="linkedin"], input[name="github"], input[name="website"], input[name="instagram"]').forEach((input) => {
+    const hint = document.createElement("small"); hint.className = "field-hint validation-hint"; input.insertAdjacentElement("afterend", hint);
+    input.addEventListener("input", () => { hint.textContent = input.value.trim() && !safeUrl(input.value) ? "الرابط مش صحيح، هيتجاهل." : ""; });
+  });
+  [["name", 50], ["jobTitle", 70]].forEach(([name, max]) => {
+    const input = form.elements[name]; const hint = document.createElement("small"); hint.className = "field-hint validation-hint"; input.insertAdjacentElement("afterend", hint);
+    input.addEventListener("input", () => { hint.textContent = input.value.length > max ? "النص طويل، ممكن يتقطع في التصميم." : ""; });
+  });
+
+  addProject();
+  loadDraft();
+  updateCoverStyleAvailability();
+  updateProjectsCount();
+  updateFormMode();
+  updatePreview();
+  window.addEventListener("pagehide", () => {
+    if (draftDirty) saveDraft();
+    previewTabUrls.forEach((url) => URL.revokeObjectURL(url));
+  });
+})();

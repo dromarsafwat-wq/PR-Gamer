@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>منشئ المواقع الشخصية</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="منشئ المواقع الشخصية">
+      <span class="brand-mark" aria-hidden="true">م</span>
+      <span>مِداد <small>منشئ المواقع الشخصية</small></span>
+    </a>
+    <span class="offline-label"><span></span> يعمل على جهازك</span>
+  </header>
+
+  <main class="app-shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">موقعك الشخصي، جاهز للنشر</p>
+        <h1>خلّي شغلك يتكلم عنك.</h1>
+        <p class="intro-copy">جاوب على شوية أسئلة، عاين موقعك، ونزّله كملفات جاهزة. كل شيء بيتم على جهازك من غير حساب أو رفع بيانات.</p>
+      </div>
+      <div class="intro-badge" aria-hidden="true">
+        <span>✦</span>
+        <span>من فكرتك<br>لموقعك</span>
+      </div>
+    </section>
+
+    <section class="mode-section" aria-labelledby="mode-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">الخطوة الأولى</p>
+          <h2 id="mode-title">اختار شكل موقعك</h2>
+        </div>
+      </div>
+      <div class="mode-options">
+        <label class="mode-card selected" id="single-mode-card">
+          <input type="radio" name="site-mode" value="single" checked>
+          <span class="mode-icon single-icon" aria-hidden="true">▤</span>
+          <span class="mode-copy"><strong>صفحة واحدة</strong><small>كل أقسام موقعك في صفحة واحدة، والتنقل بينها سهل.</small></span>
+          <span class="radio-mark" aria-hidden="true"></span>
+        </label>
+        <label class="mode-card" id="multi-mode-card">
+          <input type="radio" name="site-mode" value="slides">
+          <span class="mode-icon multi-icon" aria-hidden="true">▧</span>
+          <span class="mode-copy"><strong>عرض تقديمي (Slides)</strong><small>كل قسم في شريحة، مع تنقّل السابق والتالي.</small></span>
+          <span class="radio-mark" aria-hidden="true"></span>
+        </label>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="form-panel panel" aria-labelledby="form-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">الخطوة الثانية</p>
+            <h2 id="form-title">بيانات موقعك</h2>
+          </div>
+          <div class="heading-actions">
+            <span class="draft-status" id="draft-status" role="status" aria-live="polite"></span>
+            <button type="button" class="text-button" id="clear-button">إعادة تعيين</button>
+          </div>
+        </div>
+
+        <div class="progress-wrap" id="progress-wrap" hidden>
+          <div class="progress-meta"><span id="step-label">المرحلة ١ من ٤</span><span id="step-title">التعريف بك</span></div>
+          <div class="progress-track"><span id="progress-bar"></span></div>
+        </div>
+
+        <form id="portfolio-form" novalidate>
+          <div class="form-stage" data-stage="0">
+            <h3 class="stage-title">خلّينا نتعرّف عليك</h3>
+            <p class="stage-description">المعلومات الأساسية اللي هتظهر في مقدمة موقعك.</p>
+            <div class="fields-grid">
+              <label class="field">
+                <span>اسمك <b>*</b></span>
+                <input name="name" autocomplete="name" placeholder="مثال: نور أحمد" required maxlength="70">
+              </label>
+              <label class="field">
+                <span>المسمى الوظيفي <b>*</b></span>
+                <input name="jobTitle" placeholder="مثال: مصممة واجهات وتجربة مستخدم" required maxlength="100">
+              </label>
+              <label class="field">
+                <span>مكانك</span>
+                <input name="location" autocomplete="address-level2" placeholder="مثال: القاهرة، مصر" maxlength="80">
+              </label>
+              <label class="field">
+                <span>صورة شخصية <small>اختياري — حتى 3 ميجابايت</small></span>
+                <input name="photo" id="photo-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+              </label>
+              <label class="field">
+                <span>طريقة عرض الصورة</span>
+                <select name="portraitStyle">
+                  <option value="auto" selected>تلقائي: الصورة أو الحرف الأول</option>
+                  <option value="initial">استخدم الحرف الأول فقط</option>
+                  <option value="none">بدون صورة أو أيقونة</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>شكل صورة الغلاف</span>
+                <select name="coverStyle">
+                  <option value="side" selected>صورة جانبية (افتراضي)</option>
+                  <option value="background">خلفية كاملة</option>
+                </select>
+                <small class="field-hint" id="cover-style-hint">الخلفية الكاملة تستخدم صورتك الشخصية في الواجهة الرئيسية.</small>
+              </label>
+              <label class="field" id="cover-overlay-field" hidden>
+                <span>لون التغطية</span>
+                <select name="coverOverlay">
+                  <option value="dark" selected>أسود شفاف 50%</option>
+                  <option value="light">أبيض شفاف 30%</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>حرف الشعار <small>حتى 3 أحرف</small></span>
+                <input name="logoText" maxlength="3" placeholder="افتراضي: أول حرف من اسمك">
+              </label>
+              <label class="field">
+                <span>صورة شعار مخصصة <small>اختياري — حتى 500 كيلوبايت</small></span>
+                <input name="logo" id="logo-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+              </label>
+            </div>
+            <div id="photo-status" class="field-hint" aria-live="polite"></div>
+            <button type="button" class="clear-upload" id="remove-photo" hidden>إزالة الصورة</button>
+            <div id="logo-status" class="field-hint" aria-live="polite"></div>
+            <button type="button" class="clear-upload" id="remove-logo" hidden>إزالة الشعار</button>
+          </div>
+
+          <div class="form-stage" data-stage="1" hidden>
+            <h3 class="stage-title">احكي حكايتك</h3>
+            <p class="stage-description">نبذة قصيرة تساعد الزوار يعرفوا أنت بتعمل إيه وإيه اللي يميزك.</p>
+            <label class="field">
+              <span>نبذة عنك <b>*</b></span>
+              <textarea name="bio" rows="6" placeholder="اكتب نبذة بسيطة عن خبرتك، شغفك، ونوعية الشغل اللي بتقدمه..." required maxlength="1200"></textarea>
+              <small class="field-hint">اكتبها بطريقتك — تقدر تعدّلها في أي وقت.</small>
+            </label>
+            <fieldset class="theme-fieldset">
+              <legend>اختار ثيم الموقع</legend>
+              <div class="theme-options">
+                <label class="theme-choice"><input type="radio" name="theme" value="violet" checked><span class="theme-swatch violet"></span><span>بنفسجي</span></label>
+                <label class="theme-choice"><input type="radio" name="theme" value="ocean"><span class="theme-swatch ocean"></span><span>أزرق</span></label>
+                <label class="theme-choice"><input type="radio" name="theme" value="forest"><span class="theme-swatch forest"></span><span>أخضر</span></label>
+                <label class="theme-choice"><input type="radio" name="theme" value="sunset"><span class="theme-swatch sunset"></span><span>مرجاني</span></label>
+                <label class="theme-choice"><input type="radio" name="theme" value="gold"><span class="theme-swatch gold"></span><span>ذهبي ملكي</span></label>
+                <label class="theme-choice"><input type="radio" name="theme" value="midnight"><span class="theme-swatch midnight"></span><span>أزرق ليلي</span></label>
+                <label class="theme-choice"><input type="radio" name="theme" value="emerald"><span class="theme-swatch emerald"></span><span>زمردي</span></label>
+                <label class="theme-choice"><input type="radio" name="theme" value="rose"><span class="theme-swatch rose"></span><span>وردي هادئ</span></label>
+              </div>
+              <button type="button" class="secondary-button random-theme" id="random-theme">🎲 جرّب ثيمًا عشوائيًا</button>
+            </fieldset>
+            <fieldset class="theme-fieldset layout-fieldset">
+              <legend>نمط التصميم</legend>
+              <div class="layout-options">
+                <label class="layout-choice"><input type="radio" name="layoutStyle" value="minimal" checked><span><strong>بسيط</strong><small>مساحات هادئة وتفاصيل خفيفة</small></span></label>
+                <label class="layout-choice"><input type="radio" name="layoutStyle" value="luxury"><span><strong>فاخر</strong><small>طابع أنيق ولمسات كلاسيكية</small></span></label>
+                <label class="layout-choice"><input type="radio" name="layoutStyle" value="vibrant"><span><strong>حيوي</strong><small>بطاقات وأزرار لافتة</small></span></label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="form-stage" data-stage="2" hidden>
+            <h3 class="stage-title">شارك مهاراتك وأعمالك</h3>
+            <p class="stage-description">اكتب مهاراتك، وأضف المشاريع اللي فخور بيها.</p>
+            <label class="field">
+              <span>المهارات</span>
+              <textarea name="skills" rows="3" placeholder="مثال: تصميم واجهات، Figma، HTML، إدارة المشاريع"></textarea>
+              <small class="field-hint">افصل بين المهارات بفاصلة أو اكتب كل مهارة في سطر.</small>
+            </label>
+            <div class="projects-heading">
+              <div><h4>مشاريعك <span id="projects-count" class="projects-count" aria-live="polite"></span></h4><p>أضف مشروعًا واحدًا على الأقل أو اتركها فارغة.</p></div>
+              <button type="button" class="secondary-button add-project-button" id="add-project">＋ أضف مشروع</button>
+            </div>
+            <div id="projects-list" class="projects-list"></div>
+          </div>
+
+          <div class="form-stage" data-stage="3" hidden>
+            <h3 class="stage-title">خلّي الناس توصلّك</h3>
+            <p class="stage-description">أضف طرق التواصل وروابط حساباتك. الحقول دي اختيارية.</p>
+            <div class="fields-grid">
+              <label class="field"><span>البريد الإلكتروني</span><input name="email" type="email" autocomplete="email" placeholder="name@example.com" maxlength="120"></label>
+              <label class="field"><span>رقم الهاتف</span><input name="phone" type="tel" autocomplete="tel" placeholder="+20 100 000 0000" maxlength="30"></label>
+              <label class="field"><span>LinkedIn</span><input name="linkedin" type="url" placeholder="https://linkedin.com/in/username" maxlength="240"></label>
+              <label class="field"><span>GitHub</span><input name="github" type="url" placeholder="https://github.com/username" maxlength="240"></label>
+              <label class="field"><span>موقعك أو رابط إضافي</span><input name="website" type="url" placeholder="https://example.com" maxlength="240"></label>
+              <label class="field"><span>Instagram</span><input name="instagram" type="url" placeholder="https://instagram.com/username" maxlength="240"></label>
+            </div>
+            <div class="privacy-note"><span aria-hidden="true">🔒</span><p>بياناتك وصورتك لا تُرفع إلى أي مكان. المسودة تُحفظ محليًا في متصفحك، ويمكن حذفها بزر «إعادة تعيين».</p></div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="secondary-button" id="back-button" hidden>السابق</button>
+            <span class="action-spacer"></span>
+            <button type="button" class="primary-button" id="next-button" hidden>التالي <span aria-hidden="true">←</span></button>
+            <button type="button" class="secondary-button" id="save-folder-button"><span class="button-label">حفظ في مجلد</span><span class="button-spinner" aria-hidden="true" hidden></span></button>
+            <button type="button" class="primary-button" id="confirm-button"><span class="button-label">إنشاء وتنزيل</span><span class="button-spinner" aria-hidden="true" hidden></span></button>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <p class="operation-status" id="operation-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </section>
+
+      <aside class="preview-panel panel" aria-labelledby="preview-title">
+        <div class="panel-heading preview-heading">
+          <div><p class="eyebrow">معاينة مباشرة</p><h2 id="preview-title">موقعك بيتكوّن</h2></div>
+          <span class="preview-live"><i></i> مباشر</span>
+        </div>
+        <div class="preview-tools">
+          <div class="preview-page-controls" id="preview-page-controls" aria-label="معاينة صفحات الموقع" hidden>
+            <button type="button" data-preview-page="home" aria-pressed="true">الرئيسية</button>
+            <button type="button" data-preview-page="about" aria-pressed="false">عني</button>
+            <button type="button" data-preview-page="projects" aria-pressed="false">أعمالي</button>
+            <button type="button" data-preview-page="contact" aria-pressed="false">تواصل</button>
+          </div>
+          <div class="preview-actions"><button type="button" class="preview-tab-button" id="open-preview-button">معاينة في تبويب جديد ↗</button><button type="button" class="preview-tab-button" id="copy-preview-button">نسخ رابط المعاينة</button></div>
+        </div>
+        <div class="browser-frame">
+          <div class="browser-bar"><span></span><span></span><span></span><div class="browser-address">معاينة موقعك</div></div>
+          <iframe id="preview-frame" title="معاينة الموقع الشخصي" sandbox="allow-same-origin"></iframe>
+        </div>
+        <p class="preview-caption">المعاينة بتتحدّث تلقائيًا مع كل تغيير.</p>
+        <div class="download-info"><span class="download-icon" aria-hidden="true">↓</span><p><strong>جاهز للتنزيل</strong><br><span id="download-description">ملف HTML واحد يعمل مباشرة.</span></p></div>
+      </aside>
+    </div>
+    <footer class="app-footer"><span>مِداد — موقعك، بطريقتك.</span><span>لا حسابات، لا سيرفرات، ولا بيانات بتغادر جهازك.</span></footer>
+  </main>
+
+  <template id="project-template">
+    <fieldset class="project-card">
+      <legend class="sr-only">مشروع</legend>
+      <button type="button" class="remove-project" aria-label="حذف المشروع">×</button>
+      <label class="field"><span>اسم المشروع</span><input class="project-name" maxlength="90" placeholder="مثال: متجر إلكتروني"></label>
+      <label class="field"><span>وصف مختصر</span><textarea class="project-description" rows="2" maxlength="400" placeholder="إيه فكرة المشروع ودورك فيه؟"></textarea></label>
+      <label class="field"><span>رابط المشروع <small>اختياري</small></span><input class="project-link" type="url" maxlength="240" placeholder="https://example.com"></label>
+    </fieldset>
+  </template>
+</body>
+</html>
